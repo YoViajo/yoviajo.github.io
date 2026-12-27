@@ -205,10 +205,8 @@
     caja.appendChild(cabeza);
     filas.forEach(function (f) {
       var separa = f[1] === "descompuesto";
-      var detalle = separa ? "precio " + conSigno(f[3]) + ", volumen " + conSigno(f[4])
-        : "no se separa: " + motivo(f[1]) + "; cambio " + conSigno(f[2]);
       var b = el("button", { type: "button", "class": "fila-b", "data-producto": f[0],
-        "aria-pressed": String(f[0] === estado.producto), "aria-label": visible(f[0]) + ": " + detalle + " millones de US$" });
+        "aria-pressed": String(f[0] === estado.producto) });
       b.appendChild(el("span", { "class": "nombre" }, visible(f[0])));
       if (separa) {
         [["precio", f[3]], ["volumen", f[4]]].forEach(function (m) {
@@ -219,10 +217,13 @@
             style: "left:" + (m[1] < 0 ? cero - ancho : cero) + "%;width:" + ancho + "%" }));
           pista.appendChild(el("span", { "class": "cero", style: "left:" + cero + "%" }));
           celda.appendChild(pista);
+          celda.appendChild(el("span", { "class": "solo-lector" }, ", " + m[0] + " "));
           celda.appendChild(el("span", { "class": "cifra-b" }, conSigno(m[1])));
           b.appendChild(celda);
         });
+        b.appendChild(el("span", { "class": "solo-lector" }, " millones de US$"));
       } else {
+        b.appendChild(el("span", { "class": "solo-lector" }, ": "));
         b.appendChild(el("span", { "class": "no-separa" }, "No se separa: " + motivo(f[1]) + ". Cambio " + conSigno(f[2])));
       }
       b.addEventListener("click", function () { elegir(f[0]); });

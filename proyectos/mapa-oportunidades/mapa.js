@@ -37,11 +37,11 @@
       }
       var puesto = prioridad.indexOf(z) + 1;
       var g = el("g", { "class": "zona" + (z === elegida ? " elegida" : "") + (puesto ? " prioritaria" : ""), tabindex: "0", role: "button", "data-zona": z.id, "data-info": "", "data-paso": paso,
-        "aria-pressed": String(z === elegida), "aria-label": z.id + ", " + def.nombre + ": " + def.texto(v) + (puesto ? ", prioridad " + puesto : "") });
+        "aria-pressed": String(z === elegida), "aria-label": z.id + ", " + def.nombre + ": " + def.texto(v) + (puesto ? " n.º " + puesto + " en prioridad" : "") });
       g.appendChild(el("polygon", { points: puntos.join(" "), fill: TONOS[paso] }));
       var clase = paso < 2 ? "h-oscuro" : "h-claro";
       g.appendChild(el("text", { x: cx, y: cy + (puesto ? -2 : 5), "text-anchor": "middle", "class": clase }, def.texto(v).replace("\u00a0", "")));
-      if (puesto) g.appendChild(el("text", { x: cx, y: cy + 15, "text-anchor": "middle", "class": clase + " h-puesto" }, "n.º " + puesto));
+      if (puesto) g.append(" ", el("text", { x: cx, y: cy + 15, "text-anchor": "middle", "class": clase + " h-puesto" }, "n.º " + puesto));
       g.addEventListener("click", function () { elegir(z); });
       g.addEventListener("keydown", function (e) {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elegir(z); }

@@ -103,7 +103,7 @@
     if (datos.trampa) { fallo(); return; }
     if (RECEPTOR) { enviar(datos); return; }
     abrir.click();
-    decir("Se abrió tu correo con la consulta lista. Falta que presiones Enviar.", true);
+    decir("Tu consulta está lista en tu correo: falta que presiones Enviar. Si no se abrió, copia el texto y escríbeme a earmijo.prof@gmail.com.", true);
     abrir.hidden = true;
   });
 

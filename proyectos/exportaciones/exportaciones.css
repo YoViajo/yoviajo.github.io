@@ -23,8 +23,8 @@
 .visita p { margin: 0 0 8px; }
 .visita .paso { font-size: .875rem; font-weight: 700; color: var(--verde); margin: 0; }
 .botones { display: flex; flex-wrap: wrap; gap: 8px; }
-.vivo button { font: inherit; min-height: 44px; min-width: 44px; padding: 0 16px; border: 1px solid var(--verde); border-radius: 6px; background: #fff; color: var(--verde); font-weight: 600; cursor: pointer; }
-.vivo button[aria-disabled="true"] { border-color: #b4bebb; color: #5f6b68; cursor: default; }
+.vivo button { font: inherit; min-height: 44px; min-width: 44px; padding: 0 16px; border: 1px solid var(--verde); border-radius: 6px; background: var(--blanco); color: var(--verde); font-weight: 600; cursor: pointer; }
+.vivo button[aria-disabled="true"] { border-color: var(--eje); color: #5f6b68; cursor: default; }
 #visita-volver { margin: 8px 0 16px; }
 
 /* Controles */
@@ -48,7 +48,7 @@
 .marca-anio { fill: var(--verde-suave); }
 .serie { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .guia-rotulo { fill: none; stroke-width: 1.5; }
-.punto-serie { stroke: #fff; stroke-width: 2; }
+.punto-serie { stroke: var(--blanco); stroke-width: 2; }
 .columna { cursor: pointer; outline: none; }
 .columna rect { fill: transparent; }
 .columna:hover rect { fill: rgb(0 70 60 / .05); }
@@ -56,8 +56,8 @@
 
 /* Barras de destinos */
 .destinos { list-style: none; margin: 0; padding: 0; max-width: 860px; }
-.destinos li { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.5em; align-items: center; gap: 12px; min-height: 44px; border-bottom: 1px solid #e7ebea; font-size: .9375rem; }
-.destinos .pista-d { display: block; border-left: 1px solid #8b9693; }
+.destinos li { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.5em; align-items: center; gap: 12px; min-height: 44px; border-bottom: 1px solid var(--rejilla); font-size: .9375rem; }
+.destinos .pista-d { display: block; border-left: 1px solid var(--borde-globo); }
 .destinos .barra { display: block; height: 12px; border-radius: 0 6px 6px 0; }
 .destinos .valor { text-align: right; font-variant-numeric: tabular-nums; }
 
