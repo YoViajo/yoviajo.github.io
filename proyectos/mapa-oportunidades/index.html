@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de oportunidades · Eric Armijo</title>
+<meta name="description" content="Demostración con datos ficticios de un mapa de zonas: potencial, cobertura, oportunidad y clientes por ganar.">
+<meta property="og:title" content="Mapa de oportunidades · Eric Armijo">
+<meta property="og:description" content="Demostración con datos ficticios de un mapa de zonas: potencial, cobertura, oportunidad y clientes por ganar.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_BO">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300463c'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23fff'%3EEA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="stylesheet" href="../../assets/contacto.css">
+</head>
+<body class="producto">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><div class="ancho">
+<a class="marca" href="../../index.html">Eric Armijo</a>
+<nav aria-label="Principal"><a href="../../portafolio/index.html" aria-current="page">Portafolio</a><a href="../../sobre-mi/index.html">Sobre mí</a><a href="../../contacto/index.html">Contacto</a></nav>
+</div></header>
+<main id="contenido" class="ancho">
+<div class="intro"><h1>Mapa de oportunidades</h1><p>Dónde hay potencial y poca cobertura</p></div>
+<h2 class="necesidad">Necesidad que atiende</h2>
+<p class="problema">El equipo comercial suele volver a las zonas donde ya tiene clientes. El mapa muestra las que tienen muchos comercios y pocos clientes, para decidir dónde conviene crecer.</p>
+<section class="demo" aria-label="Demostración">
+<p class="aviso">Demostración con datos ficticios</p>
+<noscript><p>Esta demostración necesita JavaScript.</p></noscript>
+<p class="nota" style="margin:8px 0 0">Ciudad ficticia y esquemática: cada hexágono es una zona. No representa calles ni un lugar real.</p>
+<div class="controles">
+<fieldset><legend>Capa del mapa</legend><div class="capas"><label><input type="radio" name="capa" value="potencial"><span>Potencial</span></label><label><input type="radio" name="capa" value="cobertura"><span>Cobertura</span></label><label><input type="radio" name="capa" value="oportunidad" checked><span>Oportunidad</span></label></div></fieldset>
+<div class="objetivo"><label for="objetivo">Meta de cobertura: <span id="objetivo-valor"></span></label>
+<input type="range" id="objetivo" min="20" max="80" step="5" value="50">
+<p class="resultado">Clientes por ganar para que cada zona llegue al <span id="objetivo-resultado"></span>: <strong id="total-ganar" aria-live="polite"></strong></p></div>
+</div>
+<p class="nota" id="cobertura-total"></p>
+<div class="mapa-rejilla">
+<div><div class="leyenda" id="leyenda"></div><div id="mapa"></div>
+<p class="nota">Oportunidad: comercios potenciales sin atender. Las cinco zonas prioritarias llevan borde discontinuo y su puesto.</p></div>
+<div>
+<div class="ficha" aria-live="polite"><h3 id="ficha-titulo"></h3><dl id="ficha-datos"></dl></div>
+<h3 style="margin-top:24px">Cinco zonas prioritarias</h3><ol class="prioridad" id="prioridad"></ol>
+</div></div>
+<details><summary>Ver tabla de todas las zonas</summary><div class="desplazable" tabindex="0"><table><thead><tr><th scope="col">Zona</th><th scope="col">Potenciales</th><th scope="col">Clientes</th><th scope="col">Cobertura</th><th scope="col">Sin atender</th><th scope="col">Por ganar</th></tr></thead><tbody id="tabla-zonas"></tbody></table></div></details>
+</section>
+<section class="decisiones"><h2>Tres decisiones de diseño</h2><ol>
+<li><h3>Hexágonos en lugar de límites reales</h3><p>Todas las zonas tienen el mismo tamaño visual, así ninguna parece más importante por ocupar más superficie.</p></li>
+<li><h3>Priorizar por comercios sin atender</h3><p>El orden usa la cantidad de comercios potenciales sin atender y no el porcentaje: una zona pequeña con baja cobertura puede aportar pocos clientes.</p></li>
+<li><h3>Una meta que se puede mover</h3><p>El control de la meta de cobertura recalcula los clientes por ganar, en total y por zona, para comparar escenarios antes de repartir el trabajo.</p></li>
+</ol></section>
+<section><h2>Tecnologías</h2><p>HTML, CSS y JavaScript sin bibliotecas externas; mapa esquemático en SVG. Los datos se generan en el navegador y son siempre los mismos.</p></section>
+<section class="seccion-consulta" aria-labelledby="consulta-titulo">
+<h2 id="consulta-titulo">¿Necesitas algo parecido?</h2>
+<div class="consulta">
+<form class="consulta-form" novalidate hidden>
+<label for="consulta-texto">¿En qué puedo ayudarte?</label>
+<textarea id="consulta-texto" name="consulta" rows="3" maxlength="1000" required placeholder="Quiero saber qué clientes me dejan más ganancia" aria-describedby="consulta-texto-error"></textarea>
+<p class="consulta-error" id="consulta-texto-error" role="alert"></p>
+<label for="consulta-medio">¿Cómo te respondo?</label>
+<input id="consulta-medio" name="medio" type="text" maxlength="100" required autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="tu correo o tu celular" aria-describedby="consulta-medio-error">
+<p class="consulta-error" id="consulta-medio-error" role="alert"></p>
+<label for="consulta-nombre">Tu nombre (opcional)</label>
+<input id="consulta-nombre" name="nombre" type="text" maxlength="80" autocomplete="name">
+<div class="consulta-trampa" aria-hidden="true"><input name="referencia_interna" type="text" tabindex="-1" autocomplete="off"></div>
+<button type="submit" class="boton">Enviar consulta</button>
+<p class="consulta-nota">Uso tus datos solo para responderte.</p>
+<div class="consulta-estado" role="status"><p></p></div>
+<div class="consulta-acciones" hidden><a class="consulta-abrir" href="mailto:earmijo.prof@gmail.com?subject=Consulta%20desde%20tu%20portafolio">Abrir el correo con la consulta</a><button type="button" class="consulta-copiar">Copiar texto</button></div>
+<textarea class="consulta-texto-copia" rows="5" aria-label="Texto de tu consulta" readonly hidden></textarea>
+</form>
+<p class="consulta-correo">También puedes escribirme a <a href="mailto:earmijo.prof@gmail.com?subject=Consulta%20desde%20tu%20portafolio">earmijo.prof@gmail.com</a> <button type="button" class="consulta-copiar-correo" hidden>Copiar correo</button> <span class="consulta-aviso" role="status"></span></p>
+</div><!-- fin consulta -->
+</section>
+<a class="siguiente" href="../relieve/index.html">Siguiente: Relieve de ventas →</a>
+</main>
+<footer class="pie"><div class="ancho"><ul class="enlaces">
+<li><a href="https://www.linkedin.com/in/ericarmijo">LinkedIn</a></li>
+<li><a href="https://github.com/yoviajo">GitHub</a></li>
+<li><a href="mailto:earmijo.prof@gmail.com">Correo</a></li>
+</ul></div></footer>
+<script src="../../assets/datos.js"></script>
+<script src="mapa.js"></script>
+<script src="../../assets/contacto.js"></script>
+</body>
+</html>

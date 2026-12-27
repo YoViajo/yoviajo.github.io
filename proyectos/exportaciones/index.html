@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qué exporta Bolivia · Eric Armijo</title>
+<meta name="description" content="Exportaciones de Bolivia de 2010 a 2021 por producto y destino, con datos del Instituto Nacional de Estadística.">
+<meta property="og:title" content="Qué exporta Bolivia · Eric Armijo">
+<meta property="og:description" content="Exportaciones de Bolivia de 2010 a 2021 por producto y destino, con datos del Instituto Nacional de Estadística.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_BO">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300463c'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23fff'%3EEA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="stylesheet" href="exportaciones.css">
+<link rel="stylesheet" href="../../assets/contacto.css">
+</head>
+<body class="producto">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><div class="ancho">
+<a class="marca" href="../../index.html">Eric Armijo</a>
+<nav aria-label="Principal"><a href="../../portafolio/index.html" aria-current="page">Portafolio</a><a href="../../sobre-mi/index.html">Sobre mí</a><a href="../../contacto/index.html">Contacto</a></nav>
+</div></header>
+<main id="contenido" class="ancho">
+<div class="intro"><h1>Qué exporta Bolivia</h1><p>¿Cuánto depende Bolivia de un solo producto y de un solo comprador?</p></div>
+<h2 class="subtitulo">Necesidad que atiende</h2>
+<p class="problema">Depender de un solo producto o de un solo cliente es un riesgo que suele notarse tarde, cuando las ventas ya cayeron. Ver cómo cambia esa concentración año a año permite anticiparse.</p>
+<section class="demo" aria-label="Visualización">
+<p class="aviso">Datos reales: Instituto Nacional de Estadística de Bolivia</p>
+
+<div class="estaticas">
+<figure><img src="exportaciones-1.webp" width="1080" height="1350" alt="Barras de las exportaciones de 2013 por producto, en porcentaje del total: el gas natural, con 49,9 %, supera por mucho a los demás.">
+<figcaption><h3>La mitad era gas</h3><p>En 2013, el gas natural era el 49,9&nbsp;% de lo que Bolivia exportaba.</p></figcaption></figure>
+<figure><img src="exportaciones-2.webp" width="1080" height="1350" alt="Líneas de 2010 a 2021, preliminar, en porcentaje del total: el gas natural baja a 20,5 % y el oro sube a 21,9 %.">
+<figcaption><h3>El oro lo superó</h3><p>En 2021, el gas bajó al 20,5&nbsp;% y el oro llegó al 21,9&nbsp;%. El total fue parecido al de 2013, pero los productos que lo sostenían eran otros.</p></figcaption></figure>
+<figure><img src="exportaciones-3.webp" width="1080" height="1350" alt="Barras por destino en 2013 y 2021: Brasil y Argentina pasan de 53,4 % a 22,5 % e India llega a 16,8 %.">
+<figcaption><h3>También cambió el comprador</h3><p>Brasil y Argentina compraban el 53,4&nbsp;% en 2013 y el 22,5&nbsp;% en 2021. India pasó de casi nada al 16,8&nbsp;%.</p></figcaption></figure>
+<p class="nota">En una computadora puedes elegir el producto y el año.</p>
+</div>
+
+<div class="vivo" id="vivo">
+<div class="visita" id="escena" role="region" aria-label="Visita guiada">
+<div aria-live="polite"><p class="paso" id="escena-paso"></p><h3 id="escena-titulo"></h3><p id="escena-texto"></p></div>
+<div class="botones"><button type="button" id="escena-anterior">Anterior</button><button type="button" id="escena-siguiente">Siguiente</button><button type="button" id="visita-salir">Explorar por tu cuenta</button></div>
+</div>
+<button type="button" id="visita-volver" hidden>Ver la visita guiada</button>
+
+<div class="selector-anio"><label for="anio">Año</label>
+<button type="button" id="anio-antes" aria-label="Año anterior">‹</button>
+<input type="range" id="anio" min="0" max="11" step="1">
+<button type="button" id="anio-despues" aria-label="Año siguiente">›</button>
+<output id="anio-valor" for="anio"></output></div>
+<dl class="cifras tres" id="cifras" aria-live="polite"></dl>
+
+<h3 class="grafico-titulo">Qué exporta: seis productos</h3>
+<div class="opciones">
+<label class="control c0"><i aria-hidden="true"></i>Resaltar <select id="color-0"></select></label>
+<label class="control c1"><i aria-hidden="true"></i>Comparar con <select id="color-1"></select></label>
+<fieldset><legend>Ver en</legend><div class="capas"><label><input type="radio" name="unidad" value="usd" checked><span>Millones de US$</span></label><label><input type="radio" name="unidad" value="pct"><span>% del total</span></label></div></fieldset>
+</div>
+<div id="grafico-lineas"></div>
+<p id="sin-detalle"></p>
+<p class="nota">Haz clic en un año del gráfico para elegirlo.</p>
+
+<h3 class="grafico-titulo" id="titulo-destinos"></h3>
+<div class="opciones"><label class="control">Destinos de <select id="destino"><option value="">Todas las exportaciones</option></select></label><span class="nota">Millones de US$. Los ocho primeros destinos y el resto.</span></div>
+<ul class="destinos" id="grafico-destinos"></ul>
+
+<details><summary>Ver tabla de datos</summary>
+<div class="desplazable" tabindex="0"><table><caption>Exportaciones por producto, en millones de US$ (y % del total)</caption><thead><tr><th scope="col">Año</th><th scope="col">Gas natural</th><th scope="col">Oro</th><th scope="col">Zinc</th><th scope="col">Derivados de soya</th><th scope="col">Mineral de plata</th><th scope="col">Estaño metálico</th><th scope="col">Otros productos detallados</th><th scope="col">Sin detalle de producto</th><th scope="col">Total exportado</th></tr></thead><tbody id="tabla-productos"></tbody></table></div>
+<div class="desplazable" tabindex="0"><table><caption id="leyenda-tabla-destinos"></caption><thead><tr><th scope="col">Destino</th><th scope="col">Millones de US$</th><th scope="col">Participación</th></tr></thead><tbody id="tabla-destinos"></tbody></table></div>
+</details>
+</div>
+
+<div class="pie-datos nota">
+<p>Valores en dólares corrientes, sin ajustar por inflación. No incluye reexportaciones ni efectos personales. (p): preliminar. El INE detalla los principales productos de 20 destinos; el resto figura como «Sin detalle de producto», por lo que un producto puede pesar algo más de lo que se muestra.</p>
+<p>Fuente: «Bolivia: exportaciones según país destino y principales productos por año, 2010 - 2022», Instituto Nacional de Estadística.</p>
+</div>
+</section>
+<section class="decisiones"><h2>Tres decisiones de diseño</h2><ol>
+<li><h3>Solo dos líneas en color</h3><p>Las demás quedan en gris como contexto: se compara lo elegido sin perder el conjunto.</p></li>
+<li><h3>Valor y porcentaje, por separado</h3><p>Se elige uno u otro. Dos escalas en un mismo gráfico sugieren relaciones que no existen.</p></li>
+<li><h3>Sin esconder lo que falta</h3><p>Lo que la fuente no detalla se muestra aparte; no se reparte ni se oculta.</p></li>
+</ol></section>
+<section><h2>Tecnologías</h2><p>HTML, CSS y JavaScript sin bibliotecas externas; gráfico de líneas en SVG y barras en HTML y CSS. Los datos se extraen de la planilla del INE con un programa en Python.</p></section>
+<section class="seccion-consulta" aria-labelledby="consulta-titulo">
+<h2 id="consulta-titulo">¿Necesitas algo parecido?</h2>
+<div class="consulta">
+<form class="consulta-form" novalidate hidden>
+<label for="consulta-texto">¿En qué puedo ayudarte?</label>
+<textarea id="consulta-texto" name="consulta" rows="3" maxlength="1000" required placeholder="Quiero saber qué clientes me dejan más ganancia" aria-describedby="consulta-texto-error"></textarea>
+<p class="consulta-error" id="consulta-texto-error" role="alert"></p>
+<label for="consulta-medio">¿Cómo te respondo?</label>
+<input id="consulta-medio" name="medio" type="text" maxlength="100" required autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="tu correo o tu celular" aria-describedby="consulta-medio-error">
+<p class="consulta-error" id="consulta-medio-error" role="alert"></p>
+<label for="consulta-nombre">Tu nombre (opcional)</label>
+<input id="consulta-nombre" name="nombre" type="text" maxlength="80" autocomplete="name">
+<div class="consulta-trampa" aria-hidden="true"><input name="referencia_interna" type="text" tabindex="-1" autocomplete="off"></div>
+<button type="submit" class="boton">Enviar consulta</button>
+<p class="consulta-nota">Uso tus datos solo para responderte.</p>
+<div class="consulta-estado" role="status"><p></p></div>
+<div class="consulta-acciones" hidden><a class="consulta-abrir" href="mailto:earmijo.prof@gmail.com?subject=Consulta%20desde%20tu%20portafolio">Abrir el correo con la consulta</a><button type="button" class="consulta-copiar">Copiar texto</button></div>
+<textarea class="consulta-texto-copia" rows="5" aria-label="Texto de tu consulta" readonly hidden></textarea>
+</form>
+<p class="consulta-correo">También puedes escribirme a <a href="mailto:earmijo.prof@gmail.com?subject=Consulta%20desde%20tu%20portafolio">earmijo.prof@gmail.com</a> <button type="button" class="consulta-copiar-correo" hidden>Copiar correo</button> <span class="consulta-aviso" role="status"></span></p>
+</div><!-- fin consulta -->
+</section>
+<a class="siguiente" href="../mapa-oportunidades/index.html">Siguiente: Mapa de oportunidades →</a>
+</main>
+<footer class="pie"><div class="ancho"><ul class="enlaces">
+<li><a href="https://www.linkedin.com/in/ericarmijo">LinkedIn</a></li>
+<li><a href="https://github.com/yoviajo">GitHub</a></li>
+<li><a href="mailto:earmijo.prof@gmail.com">Correo</a></li>
+</ul></div></footer>
+<script src="datos-exportaciones.js"></script>
+<script src="exportaciones.js"></script>
+<script src="../../assets/contacto.js"></script>
+</body>
+</html>

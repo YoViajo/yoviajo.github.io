@@ -1,0 +1,24 @@
+/* Formulario de consulta */
+.seccion-consulta { margin-top: 56px; }
+.consulta { max-width: 560px; }
+.consulta label { display: block; font-weight: 600; margin: 12px 0 4px; }
+.consulta input, .consulta textarea { display: block; width: 100%; min-height: 44px; padding: 8px 10px; font: inherit; font-size: 16px; color: var(--tinta); background: #fff; border: 1px solid #6f7c79; border-radius: 6px; }
+.consulta textarea { resize: vertical; }
+.consulta ::placeholder { color: var(--tinta-2); opacity: 1; }
+.consulta [aria-invalid="true"] { border: 2px solid #a3240f; }
+.consulta-error { margin: 4px 0 0; color: #a3240f; font-size: .875rem; font-weight: 600; }
+.consulta-error:empty { margin: 0; }
+.consulta-trampa { display: none; }
+.consulta button { font: inherit; min-height: 44px; min-width: 44px; cursor: pointer; }
+.consulta button.boton { min-height: 48px; margin-top: 16px; border: 0; font-weight: 700; }
+.consulta button:disabled { opacity: .65; cursor: default; }
+.consulta-acciones button, .consulta-correo button { padding: 0 14px; border: 1px solid var(--verde); border-radius: 6px; background: #fff; color: var(--verde); font-weight: 600; }
+.consulta a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; overflow-wrap: anywhere; }
+.consulta-nota { margin: 8px 0; color: var(--tinta-2); font-size: .875rem; }
+.consulta-estado p { margin: 8px 0; font-weight: 700; }
+.consulta-estado p:empty { display: none; }
+.consulta-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 8px; }
+.consulta-correo { margin: 8px 0 0; }
+.consulta-aviso { display: block; font-weight: 600; }
+.pagina-consulta .intro { padding-block: 20px 0; }
+.pagina-consulta h1 { margin-bottom: 0; }

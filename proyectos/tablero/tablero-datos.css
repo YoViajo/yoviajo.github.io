@@ -1,0 +1,102 @@
+/* De la planilla al tablero. Complementa estilo.css. */
+.subtitulo { margin-top: 24px; }
+.vivo { display: none; }
+.pie-datos { margin-top: 24px; max-width: 70em; }
+.pie-datos p { margin-bottom: .5em; }
+
+/* Imágenes (celular o sin JavaScript) */
+.estaticas { display: grid; gap: 32px; margin-top: 16px; }
+.estaticas figure { margin: 0; width: 100%; max-width: 480px; }
+.estaticas img { display: block; width: 100%; height: auto; border: 1px solid var(--linea); border-radius: 8px; }
+.estaticas figcaption { margin-top: 10px; }
+.estaticas figcaption h3 { margin-bottom: 4px; }
+.estaticas figcaption p { margin: 0; }
+
+@media (min-width: 760px) {
+  .con-graficos .vivo { display: block; }
+  .con-graficos .estaticas { display: none; }
+}
+
+.opciones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 8px 0; }
+.grafico-titulo { margin-top: 36px; }
+#titular { margin-bottom: 8px; }
+.vivo svg { overflow: visible; }
+.vivo svg text { font-size: 13px; fill: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.vivo svg text.fuerte { fill: var(--tinta); font-weight: 700; }
+.rejilla { stroke: #e7ebea; }
+.eje { stroke: #8b9693; }
+
+/* Cascada */
+#cascada { min-height: 340px; }
+.paso-barra { outline: none; }
+.paso-barra .zona { fill: transparent; }
+.paso-barra:focus-visible .zona { stroke: var(--verde); stroke-width: 2.5; }
+.enlace-barra { stroke: #8b9693; stroke-dasharray: 3 3; }
+
+/* Barras por producto */
+.fila-b { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: center; width: 100%; min-height: 48px; padding: 4px 8px; font: inherit; font-size: .9375rem; text-align: left; color: var(--tinta); background: #fff; border: 0; border-bottom: 1px solid #e7ebea; }
+button.fila-b { cursor: pointer; }
+button.fila-b:hover { background: #f4f6f5; }
+button.fila-b[aria-pressed="true"] { background: var(--verde-suave); box-shadow: inset 4px 0 0 var(--verde); }
+.cabeza-b { font-weight: 700; color: var(--tinta-2); }
+.cabeza-b i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; border-radius: 2px; }
+.medida { display: grid; grid-template-columns: minmax(0, 1fr) 4.2em; gap: 8px; align-items: center; }
+.pista-b { position: relative; display: block; height: 28px; }
+.pista-b .cero { position: absolute; top: 0; bottom: 0; width: 1px; background: #5f6b68; }
+.pista-b .barra { position: absolute; top: 7px; height: 14px; }
+.barra.positiva { border-radius: 0 4px 4px 0; }
+.barra.negativa { border-radius: 4px 0 0 4px; }
+.precio { background: #d9552f; }
+.volumen { background: #008370; }
+.medida .cifra-b { text-align: right; font-variant-numeric: tabular-nums; }
+.no-separa { grid-column: 2 / -1; color: var(--tinta-2); }
+
+/* Meses */
+#serie { position: relative; }
+#serie h4 { margin: 12px 0 4px; font-size: .9375rem; }
+#serie svg { touch-action: pan-y; }
+.franja { fill: var(--verde-suave); }
+.linea-mes { fill: none; stroke: #4f5b58; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.punto-mes { fill: #4f5b58; }
+.cursor-mes { stroke: var(--tinta); stroke-width: 1; }
+#sin-unitario { border-left: 4px solid var(--verde); padding-left: 16px; max-width: 46em; }
+
+.vivo details { margin-top: 20px; }
+.vivo caption { text-align: left; font-weight: 600; padding: 12px 0 4px; }
+.vivo td, .vivo th { font-size: .8125rem; }
+
+/* Cómo se construyó */
+.camino, .limites { margin-top: 56px; }
+.camino h3 { margin-top: 28px; }
+.camino .tecnico h3 { margin-top: 24px; }
+.etapas { list-style: none; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); counter-reset: etapa; }
+.etapas li { border-top: 4px solid var(--verde); padding-top: 10px; counter-increment: etapa; }
+.etapas h3 { margin: 0 0 6px; }
+.camino .etapas h3 { margin-top: 0; }
+.etapas h3::before { content: counter(etapa) ". "; }
+.etapas p { color: var(--tinta-2); margin: 0; }
+.cuanto { display: block; font-size: 1.8rem; color: var(--verde); line-height: 1.2; }
+.tecnico { margin-top: 24px; }
+.estrella { margin: 8px 0 0; max-width: 480px; }
+.tecnologias { margin-top: 32px; }
+.estrella svg { width: 100%; height: auto; }
+.estrella rect { fill: #fff; stroke: var(--verde); stroke-width: 1.5; }
+.estrella rect.hecho { fill: var(--verde); }
+.estrella path { fill: none; stroke: var(--verde); stroke-width: 1.5; }
+.estrella text { font-size: 14px; text-anchor: middle; fill: var(--tinta); }
+.estrella text.t { font-weight: 700; }
+.estrella text.hecho { fill: #fff; }
+.controles-calidad td:nth-child(2), .controles-calidad thead th:nth-child(2) { text-align: left; }
+@media (max-width: 759px) {
+  .controles-calidad, .controles-calidad tbody, .controles-calidad tr, .controles-calidad th, .controles-calidad td { display: block; }
+  .controles-calidad thead { display: none; }
+  .controles-calidad tr { border: 1px solid var(--linea); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+  .controles-calidad tbody th { border: 0; padding: 0 0 4px; font-size: 1rem; }
+  .controles-calidad td { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 1px 0; }
+  .controles-calidad td::before { content: attr(data-titulo); color: var(--tinta-2); }
+}
+pre { background: #f4f6f5; border: 1px solid var(--linea); border-radius: 8px; padding: 14px; overflow-x: auto; max-width: 100%; }
+pre code { font: .8125rem/1.5 ui-monospace, Consolas, "Cascadia Mono", monospace; }
+.limites ul { max-width: 52em; padding-left: 20px; }
+.limites li { margin-bottom: .6em; }
+.capacidades { margin-top: 32px; background: var(--verde-suave); border-radius: 8px; padding: 12px 16px; }

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablero gerencial de ventas · Eric Armijo</title>
+<meta name="description" content="Demostración con datos ficticios de un tablero comercial: proyección de cierre, brecha por región y vendedores que requieren atención.">
+<meta property="og:title" content="Tablero gerencial de ventas · Eric Armijo">
+<meta property="og:description" content="Demostración con datos ficticios de un tablero comercial: proyección de cierre, brecha por región y vendedores que requieren atención.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_BO">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300463c'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23fff'%3EEA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="stylesheet" href="../../assets/contacto.css">
+</head>
+<body class="producto">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><div class="ancho">
+<a class="marca" href="../../index.html">Eric Armijo</a>
+<nav aria-label="Principal"><a href="../../portafolio/index.html" aria-current="page">Portafolio</a><a href="../../sobre-mi/index.html">Sobre mí</a><a href="../../contacto/index.html">Contacto</a></nav>
+</div></header>
+<main id="contenido" class="ancho">
+<div class="intro"><h1>Tablero gerencial de ventas</h1><p>¿Llegaremos a la meta? ¿Dónde hay que actuar?</p></div>
+<h2 class="necesidad">Necesidad que atiende</h2>
+<p class="problema">Las ventas acumuladas no dicen, por sí solas, si se llegará a la meta. Si la diferencia se descubre al cierre del mes, ya es tarde para corregirla; y sin el detalle por región y vendedor, no se sabe dónde actuar.</p>
+<section class="demo" aria-label="Demostración">
+<p class="aviso">Demostración con datos ficticios</p>
+<noscript><p>Esta demostración necesita JavaScript.</p></noscript>
+<label class="control">Región <select id="filtro-region"><option value="">Todas las regiones</option></select></label>
+<p class="nota" style="margin:8px 0 0">Distribuidora Aurora (empresa ficticia) · noviembre de 2026, con corte al día 18.</p>
+<h2 class="conclusion" id="conclusion" aria-live="polite"></h2>
+<dl class="cifras" id="cifras"></dl>
+<p class="nota">Proyección: venta promedio por día hábil (lunes a sábado) hasta el corte, multiplicada por los días hábiles del mes.</p>
+<div class="graficos">
+<div><h3>Ventas acumuladas contra el ritmo de la meta</h3>
+<div class="leyenda"><span><i></i>Real</span><span><i class="puntos"></i>Proyección</span><span><i class="rayas"></i>Ritmo de la meta</span></div>
+<div id="grafico-linea"></div>
+<details><summary>Ver tabla de datos diarios</summary><div class="desplazable" tabindex="0"><table><thead><tr><th scope="col">Día</th><th scope="col">Real (Bs)</th><th scope="col">Proyección (Bs)</th><th scope="col">Ritmo de meta (Bs)</th></tr></thead><tbody id="tabla-linea"></tbody></table></div></details></div>
+<div><h3>Proyección por región contra la meta</h3>
+<div class="leyenda"><span><i class="caja"></i>Ventas acumuladas</span><span><i class="caja clara"></i>Proyección</span><span><i class="marca-meta"></i>Meta</span></div>
+<div id="grafico-regiones"></div>
+<details><summary>Ver tabla por región</summary><div class="desplazable" tabindex="0"><table><thead><tr><th scope="col">Región</th><th scope="col">Ventas (Bs)</th><th scope="col">Proyección (Bs)</th><th scope="col">Meta (Bs)</th></tr></thead><tbody id="tabla-regiones"></tbody></table></div></details></div>
+</div>
+<div class="atencion">
+<div class="atencion-cab"><div><h3>Vendedores que requieren atención</h3><p class="nota" style="margin:0">Cierre proyectado por debajo del 90&nbsp;% de su meta: <strong id="cuenta-atencion"></strong>.</p></div>
+<label class="control">Ordenar por <select id="orden"><option value="cumplimiento">Menor cierre proyectado</option><option value="brecha">Mayor brecha en Bs</option><option value="venta">Mayores ventas</option><option value="nombre">Nombre</option></select></label></div>
+<p id="sin-atencion" hidden>Nadie está por debajo del 90&nbsp;% en esta selección.</p>
+<table id="tabla-atencion"><thead><tr><th scope="col">Vendedor</th><th scope="col">Región</th><th scope="col">Ventas</th><th scope="col">Meta</th><th scope="col">Cierre proyectado</th><th scope="col">Brecha proyectada</th><th scope="col">Necesita por día</th></tr></thead><tbody id="filas-atencion"></tbody></table>
+</div>
+</section>
+<section class="decisiones"><h2>Tres decisiones de diseño</h2><ol>
+<li><h3>El título da la conclusión</h3><p>El título dice con qué porcentaje de la meta se cerraría y qué región pesa más en la brecha. Se recalcula al filtrar.</p></li>
+<li><h3>Proyectar por días hábiles</h3><p>El promedio diario considera de lunes a sábado. Contar domingos sin venta deformaría el ritmo y la proyección.</p></li>
+<li><h3>Solo quienes requieren atención</h3><p>Solo aparecen quienes cerrarían por debajo del 90&nbsp;% de su meta, con lo que necesitan vender por día. Así el tablero termina en una acción.</p></li>
+</ol></section>
+<section><h2>Tecnologías</h2><p>HTML, CSS y JavaScript sin bibliotecas externas; gráfico de líneas en SVG y barras en HTML y CSS. Los datos se generan en el navegador y son siempre los mismos.</p></section>
+<section class="seccion-consulta" aria-labelledby="consulta-titulo">
+<h2 id="consulta-titulo">¿Necesitas algo parecido?</h2>
+<div class="consulta">
+<form class="consulta-form" novalidate hidden>
+<label for="consulta-texto">¿En qué puedo ayudarte?</label>
+<textarea id="consulta-texto" name="consulta" rows="3" maxlength="1000" required placeholder="Quiero saber qué clientes me dejan más ganancia" aria-describedby="consulta-texto-error"></textarea>
+<p class="consulta-error" id="consulta-texto-error" role="alert"></p>
+<label for="consulta-medio">¿Cómo te respondo?</label>
+<input id="consulta-medio" name="medio" type="text" maxlength="100" required autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="tu correo o tu celular" aria-describedby="consulta-medio-error">
+<p class="consulta-error" id="consulta-medio-error" role="alert"></p>
+<label for="consulta-nombre">Tu nombre (opcional)</label>
+<input id="consulta-nombre" name="nombre" type="text" maxlength="80" autocomplete="name">
+<div class="consulta-trampa" aria-hidden="true"><input name="referencia_interna" type="text" tabindex="-1" autocomplete="off"></div>
+<button type="submit" class="boton">Enviar consulta</button>
+<p class="consulta-nota">Uso tus datos solo para responderte.</p>
+<div class="consulta-estado" role="status"><p></p></div>
+<div class="consulta-acciones" hidden><a class="consulta-abrir" href="mailto:earmijo.prof@gmail.com?subject=Consulta%20desde%20tu%20portafolio">Abrir el correo con la consulta</a><button type="button" class="consulta-copiar">Copiar texto</button></div>
+<textarea class="consulta-texto-copia" rows="5" aria-label="Texto de tu consulta" readonly hidden></textarea>
+</form>
+<p class="consulta-correo">También puedes escribirme a <a href="mailto:earmijo.prof@gmail.com?subject=Consulta%20desde%20tu%20portafolio">earmijo.prof@gmail.com</a> <button type="button" class="consulta-copiar-correo" hidden>Copiar correo</button> <span class="consulta-aviso" role="status"></span></p>
+</div><!-- fin consulta -->
+</section>
+<a class="siguiente" href="../portal-campo/index.html">Siguiente: Portal del vendedor →</a>
+</main>
+<footer class="pie"><div class="ancho"><ul class="enlaces">
+<li><a href="https://www.linkedin.com/in/ericarmijo">LinkedIn</a></li>
+<li><a href="https://github.com/yoviajo">GitHub</a></li>
+<li><a href="mailto:earmijo.prof@gmail.com">Correo</a></li>
+</ul></div></footer>
+<script src="../../assets/datos.js"></script>
+<script src="panel.js"></script>
+<script src="../../assets/contacto.js"></script>
+</body>
+</html>

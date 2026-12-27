@@ -1,0 +1,66 @@
+/* Visualización: exportaciones de Bolivia. Complementa estilo.css. */
+.subtitulo { margin-top: 24px; }
+.vivo { display: none; }
+.pie-datos { margin-top: 24px; max-width: 70em; }
+.pie-datos p { margin-bottom: .5em; }
+
+/* Imágenes (celular o sin JavaScript) */
+.estaticas { display: grid; gap: 32px; margin-top: 16px; }
+.estaticas figure { margin: 0; width: 100%; max-width: 480px; }
+.estaticas img { display: block; width: 100%; height: auto; border: 1px solid var(--linea); border-radius: 8px; }
+.estaticas figcaption { margin-top: 10px; }
+.estaticas figcaption h3 { margin-bottom: 4px; }
+.estaticas figcaption p { margin: 0; }
+
+@media (min-width: 760px) {
+  .con-graficos .vivo { display: block; }
+  .con-graficos .estaticas { display: none; }
+}
+
+/* Visita */
+.visita { background: var(--verde-suave); border-radius: 8px; padding: 16px 20px; margin: 12px 0 16px; }
+.visita h3 { font-size: 1.35rem; margin: 2px 0 4px; }
+.visita p { margin: 0 0 8px; }
+.visita .paso { font-size: .875rem; font-weight: 700; color: var(--verde); margin: 0; }
+.botones { display: flex; flex-wrap: wrap; gap: 8px; }
+.vivo button { font: inherit; min-height: 44px; min-width: 44px; padding: 0 16px; border: 1px solid var(--verde); border-radius: 6px; background: #fff; color: var(--verde); font-weight: 600; cursor: pointer; }
+.vivo button[aria-disabled="true"] { border-color: #b4bebb; color: #5f6b68; cursor: default; }
+#visita-volver { margin: 8px 0 16px; }
+
+/* Controles */
+.selector-anio { display: flex; align-items: center; gap: 8px; margin: 16px 0 0; }
+.selector-anio label { font-weight: 600; }
+.selector-anio input { flex: 1; max-width: 480px; min-width: 0; height: 44px; margin: 0; accent-color: var(--verde); }
+.selector-anio output { font-weight: 700; font-size: 1.4rem; min-width: 5.2em; font-variant-numeric: tabular-nums; }
+.cifras.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.opciones { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 28px; margin: 8px 0 12px; }
+.opciones .control i { width: 18px; height: 4px; border-radius: 2px; }
+.opciones .c0 i { background: #008370; }
+.opciones .c1 i { background: #d9552f; }
+.grafico-titulo { margin-top: 32px; }
+
+/* Gráfico de líneas */
+#grafico-lineas { min-height: 380px; }
+#grafico-lineas svg { overflow: visible; }
+#grafico-lineas text { font-size: 13px; fill: var(--tinta-2); font-variant-numeric: tabular-nums; }
+#grafico-lineas .rotulo { fill: var(--tinta); }
+#grafico-lineas .rotulo.fuerte, #grafico-lineas .tic-anio.elegido { font-weight: 700; fill: var(--tinta); }
+.marca-anio { fill: var(--verde-suave); }
+.serie { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.guia-rotulo { fill: none; stroke-width: 1.5; }
+.punto-serie { stroke: #fff; stroke-width: 2; }
+.columna { cursor: pointer; outline: none; }
+.columna rect { fill: transparent; }
+.columna:hover rect { fill: rgb(0 70 60 / .05); }
+.columna:focus-visible rect { stroke: var(--verde); stroke-width: 2.5; }
+
+/* Barras de destinos */
+.destinos { list-style: none; margin: 0; padding: 0; max-width: 860px; }
+.destinos li { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.5em; align-items: center; gap: 12px; min-height: 44px; border-bottom: 1px solid #e7ebea; font-size: .9375rem; }
+.destinos .pista-d { display: block; border-left: 1px solid #8b9693; }
+.destinos .barra { display: block; height: 12px; border-radius: 0 6px 6px 0; }
+.destinos .valor { text-align: right; font-variant-numeric: tabular-nums; }
+
+.vivo details { margin-top: 20px; }
+.vivo caption { text-align: left; font-weight: 600; padding: 12px 0 4px; }
+.vivo td, .vivo th { font-size: .8125rem; }

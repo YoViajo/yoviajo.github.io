@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal del vendedor · Eric Armijo</title>
+<meta name="description" content="Demostración con datos ficticios de una aplicación para vendedores: avance contra la meta, ritmo diario necesario y visitas.">
+<meta property="og:title" content="Portal del vendedor · Eric Armijo">
+<meta property="og:description" content="Demostración con datos ficticios de una aplicación para vendedores: avance contra la meta, ritmo diario necesario y visitas.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_BO">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300463c'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23fff'%3EEA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="stylesheet" href="../../assets/contacto.css">
+</head>
+<body class="producto">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><div class="ancho">
+<a class="marca" href="../../index.html">Eric Armijo</a>
+<nav aria-label="Principal"><a href="../../portafolio/index.html" aria-current="page">Portafolio</a><a href="../../sobre-mi/index.html">Sobre mí</a><a href="../../contacto/index.html">Contacto</a></nav>
+</div></header>
+<main id="contenido" class="ancho">
+<div class="intro"><h1>Portal del vendedor</h1><p>Cada vendedor ve sus resultados desde el celular</p></div>
+<h2 class="necesidad">Necesidad que atiende</h2>
+<p class="problema">Los vendedores suelen enterarse tarde de cómo van frente a su meta. Con su avance en el celular, saben cada día cuánto les falta y a quién visitar.</p>
+<section class="demo" aria-label="Demostración">
+<p class="aviso">Demostración con datos ficticios</p>
+<noscript><p>Esta demostración necesita JavaScript.</p></noscript>
+<p class="nota" style="margin:8px 0 0">Distribuidora Aurora (empresa ficticia) · corte al 18 de noviembre de 2026.</p>
+<div class="marco-movil">
+<div class="app-barra"><label for="vendedor">Vendedor ficticio</label><select id="vendedor"></select><p id="p-region"></p></div>
+<div class="pantalla" tabindex="0" role="region" aria-label="Resultados del vendedor">
+<div class="bloque"><h3>Avance del mes</h3>
+<p class="grande" id="p-avance"></p><p id="p-venta" style="margin:0"></p>
+<div class="avance" aria-hidden="true"><span class="relleno" id="p-barra"></span><span class="marca-ritmo" id="p-marca"></span></div>
+<span class="estado" id="p-estado"></span><p class="nota" id="p-ritmo" style="margin:8px 0 0"></p></div>
+<div class="bloque"><h3>Venta diaria necesaria</h3><p class="grande" id="p-dia"></p><p class="nota" id="p-dia-nota" style="margin:0"></p></div>
+<div class="bloque"><h3>Posición en tu región</h3><p class="grande" id="p-puesto"></p><p class="nota" style="margin:0">Según el avance contra la meta.</p></div>
+<div class="bloque"><h3>Ventas por semana</h3><p class="nota">En miles de Bs. La semana en curso está incompleta.</p><div class="semanas" id="p-semanas"></div>
+<details><summary>Ver tabla semanal</summary><table><thead><tr><th scope="col">Semana</th><th scope="col">Ventas (Bs)</th></tr></thead><tbody id="p-tabla-semanas"></tbody></table></details></div>
+<div class="bloque"><h3>Próximas visitas</h3><p class="nota" id="p-contador" aria-live="polite"></p><ul class="lista" id="p-proximos"></ul></div>
+<div class="bloque"><h3>Últimas visitas</h3><ul class="lista" id="p-visitas"></ul></div>
+</div></div>
+</section>
+<section class="decisiones"><h2>Tres decisiones de diseño</h2><ol>
+<li><h3>Traducir la brecha a venta por día</h3><p>Además del porcentaje, la pantalla dice cuánto vender cada día hábil que queda. Es una cifra sobre la que se puede actuar hoy.</p></li>
+<li><h3>Diseñar primero para el celular</h3><p>Una sola columna, controles grandes y lo urgente arriba: avance, ritmo y posición antes del historial.</p></li>
+<li><h3>Las visitas junto a los resultados</h3><p>Los próximos clientes se marcan como visitados en la misma pantalla. En esta demostración las marcas duran mientras la página esté abierta.</p></li>
+</ol></section>
+<section><h2>Tecnologías</h2><p>HTML, CSS y JavaScript sin bibliotecas externas; barras en HTML y CSS. Comparte el generador de datos con el tablero gerencial.</p></section>
+<section class="seccion-consulta" aria-labelledby="consulta-titulo">
+<h2 id="consulta-titulo">¿Necesitas algo parecido?</h2>
+<div class="consulta">
+<form class="consulta-form" novalidate hidden>
+<label for="consulta-texto">¿En qué puedo ayudarte?</label>
+<textarea id="consulta-texto" name="consulta" rows="3" maxlength="1000" required placeholder="Quiero saber qué clientes me dejan más ganancia" aria-describedby="consulta-texto-error"></textarea>
+<p class="consulta-error" id="consulta-texto-error" role="alert"></p>
+<label for="consulta-medio">¿Cómo te respondo?</label>
+<input id="consulta-medio" name="medio" type="text" maxlength="100" required autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="tu correo o tu celular" aria-describedby="consulta-medio-error">
+<p class="consulta-error" id="consulta-medio-error" role="alert"></p>
+<label for="consulta-nombre">Tu nombre (opcional)</label>
+<input id="consulta-nombre" name="nombre" type="text" maxlength="80" autocomplete="name">
+<div class="consulta-trampa" aria-hidden="true"><input name="referencia_interna" type="text" tabindex="-1" autocomplete="off"></div>
+<button type="submit" class="boton">Enviar consulta</button>
+<p class="consulta-nota">Uso tus datos solo para responderte.</p>
+<div class="consulta-estado" role="status"><p></p></div>
+<div class="consulta-acciones" hidden><a class="consulta-abrir" href="mailto:earmijo.prof@gmail.com?subject=Consulta%20desde%20tu%20portafolio">Abrir el correo con la consulta</a><button type="button" class="consulta-copiar">Copiar texto</button></div>
+<textarea class="consulta-texto-copia" rows="5" aria-label="Texto de tu consulta" readonly hidden></textarea>
+</form>
+<p class="consulta-correo">También puedes escribirme a <a href="mailto:earmijo.prof@gmail.com?subject=Consulta%20desde%20tu%20portafolio">earmijo.prof@gmail.com</a> <button type="button" class="consulta-copiar-correo" hidden>Copiar correo</button> <span class="consulta-aviso" role="status"></span></p>
+</div><!-- fin consulta -->
+</section>
+<a class="siguiente" href="../exportaciones/index.html">Siguiente: Qué exporta Bolivia →</a>
+</main>
+<footer class="pie"><div class="ancho"><ul class="enlaces">
+<li><a href="https://www.linkedin.com/in/ericarmijo">LinkedIn</a></li>
+<li><a href="https://github.com/yoviajo">GitHub</a></li>
+<li><a href="mailto:earmijo.prof@gmail.com">Correo</a></li>
+</ul></div></footer>
+<script src="../../assets/datos.js"></script>
+<script src="portal.js"></script>
+<script src="../../assets/contacto.js"></script>
+</body>
+</html>

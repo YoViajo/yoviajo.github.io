@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De la planilla al tablero · Eric Armijo</title>
+<meta name="description" content="¿Las ventas crecieron por precio o por volumen? Exportaciones de Bolivia, 2017 a 2022, con datos del Instituto Nacional de Estadística.">
+<meta property="og:title" content="De la planilla al tablero · Eric Armijo">
+<meta property="og:description" content="¿Las ventas crecieron por precio o por volumen? Exportaciones de Bolivia, 2017 a 2022, con datos del Instituto Nacional de Estadística.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_BO">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300463c'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23fff'%3EEA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="stylesheet" href="tablero-datos.css">
+<link rel="stylesheet" href="../../assets/contacto.css">
+</head>
+<body class="producto">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><div class="ancho">
+<a class="marca" href="../../index.html">Eric Armijo</a>
+<nav aria-label="Principal"><a href="../../portafolio/index.html" aria-current="page">Portafolio</a><a href="../../sobre-mi/index.html">Sobre mí</a><a href="../../contacto/index.html">Contacto</a></nav>
+</div></header>
+<main id="contenido" class="ancho">
+<div class="intro"><h1>De la planilla al tablero</h1><p>¿Las ventas crecieron por precio o por volumen?</p></div>
+<h2 class="subtitulo">Necesidad que atiende</h2>
+<p class="problema">Facturar más no siempre significa vender más: a veces solo subieron los precios. Separar ambos efectos muestra de dónde viene el crecimiento y qué conviene cuidar: los precios o la cantidad vendida.</p>
+<section class="demo" aria-label="Tablero">
+<p class="aviso">Datos reales: Instituto Nacional de Estadística de Bolivia</p>
+
+<div class="estaticas">
+<!-- auto:capturas -->
+<figure><img src="tablero-1.webp" width="1080" height="1350" alt="Cascada de 2020 a 2021, en millones de US$: valor inicial 6.975, volumen +2.001, precio +1.330, sin separar +680, valor final 10.986.">
+<figcaption><h3>Cuánto fue precio y cuánto volumen</h3><p>En 2021, las exportaciones crecieron 4.011 millones de US$: 2.001 por volumen, 1.330 por precio y 680 que no se pueden separar (cifras preliminares).</p></figcaption></figure>
+<figure><img src="tablero-2.webp" width="1080" height="1350" alt="Barras de precio y volumen de los seis productos con mayor cambio de 2020 a 2021, en millones de US$. Oro metálico: precio +71, volumen +1.243; Mineral de zinc: precio +255, volumen +313; Derivados de soya: precio +372, volumen +152; Mineral de plata: cambio +381, no se separa; Estaño metálico: precio +185, volumen +142; Gas natural: precio +276, volumen −16.">
+<figcaption><h3>Cada producto, a su manera</h3><p>El mayor cambio de 2021 fue de oro metálico: +1.314 millones de US$, de los que +1.243 son volumen y +71 precio.</p></figcaption></figure>
+<figure><img src="tablero-3.webp" width="1080" height="1350" alt="Dos gráficos mensuales de gas natural, de enero de 2017 a septiembre de 2022: arriba el valor exportado y abajo el valor por kilo. Gas natural, enero a septiembre de 2022 frente a 2021: el precio sumó 992 millones de US$ y el volumen restó 342.">
+<figcaption><h3>Más dinero con menos cantidad</h3><p>Gas natural, enero a septiembre de 2022 frente a 2021: el precio sumó 992 millones de US$ y el volumen restó 342.</p></figcaption></figure>
+<!-- /auto:capturas -->
+<p class="nota">En una computadora puedes elegir la comparación y el producto.</p>
+</div>
+
+<div class="vivo" id="vivo">
+<div class="opciones"><label class="control">Comparación <select id="comparacion"></select></label></div>
+<h2 class="conclusion" id="titular" aria-live="polite"></h2>
+<p class="nota" id="nota-titular"></p>
+
+<h3 class="grafico-titulo">Qué explica el cambio, en millones de US$</h3>
+<div id="cascada"></div>
+
+<h3 class="grafico-titulo">Los diez productos con mayor cambio, en millones de US$</h3>
+<p class="nota">Las dos columnas comparten la escala: a la derecha de la línea suma y a la izquierda resta. Elige un producto para ver sus meses.</p>
+<div id="barras"></div>
+
+<h3 class="grafico-titulo" id="titulo-serie">El producto, mes a mes</h3>
+<div class="opciones"><label class="control">Producto <select id="producto"></select></label><span class="nota">Las franjas marcan los dos períodos que se comparan.</span></div>
+<div id="serie" tabindex="0" role="group" aria-describedby="serie-ayuda">
+<h4>Valor exportado, en millones de US$</h4>
+<div id="serie-valor"></div>
+<h4>Valor por kilo, en US$</h4>
+<div id="serie-unitario"></div>
+<p id="sin-unitario" hidden></p>
+</div>
+<p class="nota" id="serie-ayuda">Pasa el cursor o toca para ver cada mes; con el teclado, usa las flechas.</p>
+
+<details><summary>Ver tabla de datos</summary>
+<div class="desplazable" tabindex="0"><table><caption id="leyenda-cambio"></caption><thead><tr><th scope="col">Producto</th><th scope="col">Situación</th><th scope="col">Cambio</th><th scope="col">Precio</th><th scope="col">Volumen</th></tr></thead><tbody id="tabla-cambio"></tbody></table></div>
+<div class="desplazable" tabindex="0"><table><caption id="leyenda-mensual"></caption><thead><tr><th scope="col">Mes</th><th scope="col">Millones de US$</th><th scope="col">Valor por kilo (US$)</th></tr></thead><tbody id="tabla-mensual"></tbody></table></div>
+</details>
+</div>
+
+<div class="pie-datos nota">
+<p>Valores en dólares corrientes, sin ajustar por inflación. No incluye reexportaciones ni efectos personales. (p): preliminar. Las cifras se redondean a millones, por lo que una suma puede diferir en 1.</p>
+<p>Fuente: Instituto Nacional de Estadística de Bolivia, exportaciones mensuales por país de destino y principales productos, enero de 2017 a septiembre de 2022.</p>
+</div>
+</section>
+
+<section class="camino" aria-labelledby="camino-titulo">
+<h2 id="camino-titulo">Cómo se construyó</h2>
+<ol class="etapas">
+<!-- auto:pasos -->
+<li><h3>Qué se recibió</h3><p><strong class="cuanto">21.150</strong> registros leídos de una planilla del Instituto Nacional de Estadística, con valor y peso; incluye totales y casillas vacías.</p></li>
+<li><h3>Cómo se comprobó</h3><p><strong class="cuanto">15</strong> controles: 10 detienen la carga si fallan y 5 avisan. Suman 93.169 revisiones, porque una misma fila pasa por varios controles.</p></li>
+<li><h3>Cómo se ordenaron los datos</h3><p><strong class="cuanto">6.800</strong> registros, cada uno con su mes, su país de destino y su producto.</p></li>
+<li><h3>El resultado</h3><p><strong class="cuanto">+4.011</strong> millones de US$ en 2021, cifra preliminar: +2.001 por volumen, +1.330 por precio y +680 que no se pueden separar.</p></li>
+<!-- /auto:pasos -->
+</ol>
+<h3>Qué se comprobó antes de usar los datos</h3>
+<!-- auto:resumen-controles -->
+<p class="resumen-controles">Los 10 controles que detienen la carga pasaron; de los 5 que solo avisan, 4 dieron aviso.</p>
+<!-- /auto:resumen-controles -->
+<details class="ver-controles">
+<!-- auto:ver-controles -->
+<summary>Ver los 15 controles</summary>
+<!-- /auto:ver-controles -->
+<table class="controles-calidad"><thead><tr><th scope="col">Control</th><th scope="col">Si falla</th><th scope="col">Revisadas</th><th scope="col">Fallas</th><th scope="col">Resultado</th></tr></thead><tbody>
+<!-- auto:controles -->
+<tr><th scope="row">Están todos los países y los totales</th><td data-titulo="Si falla">detiene la carga</td><td data-titulo="Revisadas">50</td><td data-titulo="Fallas">0</td><td data-titulo="Resultado"><strong>Correcto</strong></td></tr>
+<tr><th scope="row">Valor y peso listan los mismos productos</th><td data-titulo="Si falla">detiene la carga</td><td data-titulo="Revisadas">141</td><td data-titulo="Fallas">0</td><td data-titulo="Resultado"><strong>Correcto</strong></td></tr>
+<tr><th scope="row">Nada está contado dos veces</th><td data-titulo="Si falla">detiene la carga</td><td data-titulo="Revisadas">19.458</td><td data-titulo="Fallas">0</td><td data-titulo="Resultado"><strong>Correcto</strong></td></tr>
+<tr><th scope="row">No falta ningún mes</th><td data-titulo="Si falla">detiene la carga</td><td data-titulo="Revisadas">19.458</td><td data-titulo="Fallas">0</td><td data-titulo="Resultado"><strong>Correcto</strong></td></tr>
+<tr><th scope="row">No hay montos ni pesos negativos</th><td data-titulo="Si falla">detiene la carga</td><td data-titulo="Revisadas">18.552</td><td data-titulo="Fallas">0</td><td data-titulo="Resultado"><strong>Correcto</strong></td></tr>
+<tr><th scope="row">Los productos suman el total de cada país</th><td data-titulo="Si falla">detiene la carga</td><td data-titulo="Revisadas">2.760</td><td data-titulo="Fallas">0</td><td data-titulo="Resultado"><strong>Correcto</strong></td></tr>
+<tr><th scope="row">Los países suman el total exportado</th><td data-titulo="Si falla">detiene la carga</td><td data-titulo="Revisadas">138</td><td data-titulo="Fallas">0</td><td data-titulo="Resultado"><strong>Correcto</strong></td></tr>
+<tr><th scope="row">El total general cierra con sus partes</th><td data-titulo="Si falla">detiene la carga</td><td data-titulo="Revisadas">138</td><td data-titulo="Fallas">0</td><td data-titulo="Resultado"><strong>Correcto</strong></td></tr>
+<tr><th scope="row">Los meses suman el total de cada año</th><td data-titulo="Si falla">detiene la carga</td><td data-titulo="Revisadas">1.692</td><td data-titulo="Fallas">0</td><td data-titulo="Resultado"><strong>Correcto</strong></td></tr>
+<tr><th scope="row">No hay ventas sin peso ni peso sin venta</th><td data-titulo="Si falla">solo avisa</td><td data-titulo="Revisadas">8.073</td><td data-titulo="Fallas">0</td><td data-titulo="Resultado"><strong>Correcto</strong></td></tr>
+<tr><th scope="row">Datos publicados en cero</th><td data-titulo="Si falla">solo avisa</td><td data-titulo="Revisadas">16.906</td><td data-titulo="Fallas">16</td><td data-titulo="Resultado"><strong>Aviso</strong></td></tr>
+<tr><th scope="row">Nombres con espacios de más</th><td data-titulo="Si falla">solo avisa</td><td data-titulo="Revisadas">282</td><td data-titulo="Fallas">40</td><td data-titulo="Resultado"><strong>Aviso</strong></td></tr>
+<tr><th scope="row">Cifras marcadas como preliminares donde no se esperaba</th><td data-titulo="Si falla">solo avisa</td><td data-titulo="Revisadas">12</td><td data-titulo="Fallas">2</td><td data-titulo="Resultado"><strong>Aviso</strong></td></tr>
+<tr><th scope="row">Al ordenar los datos no se perdió nada</th><td data-titulo="Si falla">detiene la carga</td><td data-titulo="Revisadas">138</td><td data-titulo="Fallas">0</td><td data-titulo="Resultado"><strong>Correcto</strong></td></tr>
+<tr><th scope="row">Valores por kilo muy fuera de lo habitual</th><td data-titulo="Si falla">solo avisa</td><td data-titulo="Revisadas">5.371</td><td data-titulo="Fallas">247</td><td data-titulo="Resultado"><strong>Aviso</strong></td></tr>
+<!-- /auto:controles -->
+</tbody></table>
+</details>
+<details class="tecnico">
+<summary>Ver el detalle técnico</summary>
+<figure class="estrella">
+<!-- auto:estrella -->
+<svg viewBox="0 0 320 250" role="img" aria-label="Modelo en estrella: la tabla de hechos de exportaciones (6.800 filas) unida a tres dimensiones: fecha (69 meses), país (20 países y el resto) y producto (36 categorías).">
+<path d="M160 58V97M75 190L125 153M245 190L195 153"/>
+<rect x="90" y="2" width="140" height="56" rx="6" class=""/><text x="160" y="25" class="t ">dim_fecha</text><text x="160" y="46" class="">69 meses</text>
+<rect x="65" y="97" width="190" height="56" rx="6" class="hecho"/><text x="160" y="120" class="t hecho">hecho_exportacion</text><text x="160" y="141" class="hecho">6.800 filas</text>
+<rect x="2" y="190" width="146" height="56" rx="6" class=""/><text x="75" y="213" class="t ">dim_pais</text><text x="75" y="234" class="">20 países y el resto</text>
+<rect x="172" y="190" width="146" height="56" rx="6" class=""/><text x="245" y="213" class="t ">dim_producto</text><text x="245" y="234" class="">36 categorías</text>
+</svg>
+<!-- /auto:estrella -->
+<figcaption class="nota">El modelo en estrella: cuatro tablas.</figcaption>
+</figure>
+<h3>Cómo se separan precio y volumen</h3>
+<pre tabindex="0"><code><!-- auto:sql -->clasificado AS (
+    SELECT periodo.*,
+           CASE WHEN tipo = 'otros' THEN 'otros_productos'
+                WHEN tipo = 'sin_desglose' THEN 'sin_desglose'
+                WHEN NOT k.es_comparable THEN 'no_comparable'
+                WHEN valor_base_usd = 0 AND peso_base_t = 0 THEN 'aparece'
+                WHEN valor_final_usd = 0 AND peso_final_t = 0 THEN 'desaparece'
+                WHEN least(valor_base_usd, valor_final_usd, peso_base_t, peso_final_t) &gt; 0
+                     THEN 'descompuesto'
+                ELSE 'sin_peso' END AS categoria
+    FROM periodo LEFT JOIN v_comparabilidad k USING (id_producto)
+    WHERE greatest(valor_base_usd, valor_final_usd, peso_base_t, peso_final_t) &gt; 0
+),
+unitario AS (  -- p = valor / peso, solo donde se puede separar
+    SELECT *,
+           CASE WHEN categoria = 'descompuesto' THEN valor_base_usd / peso_base_t END AS p0,
+           CASE WHEN categoria = 'descompuesto' THEN valor_final_usd / peso_final_t END AS p1
+    FROM clasificado
+)
+-- En la consulta final, para cada producto:
+(p1 - p0) * (peso_base_t + peso_final_t) / 2 AS efecto_precio_usd,
+(peso_final_t - peso_base_t) * (p0 + p1) / 2 AS efecto_volumen_usd,
+CASE WHEN categoria &lt;&gt; 'descompuesto'
+     THEN valor_final_usd - valor_base_usd END AS cambio_aparte_usd<!-- /auto:sql --></code></pre>
+<h3>Qué pasa si falla un control que detiene la carga</h3>
+<pre tabindex="0"><code><!-- auto:python -->if detenido:
+    temporal.unlink()
+    fallidos = ", ".join(
+        f"{r['control']} ({numero(r['fallas'], 0)})"
+        for r in resultados if r["estado"] == "detiene")
+    raise CargaDetenida(f"Carga detenida por: {fallidos}. Detalle en {reporte}")
+os.replace(temporal, ruta_base)<!-- /auto:python --></code></pre>
+</details>
+</section>
+
+<section class="limites"><h2>Lo que los datos no permiten decir</h2><ul>
+<li><strong>No es la exportación nacional de cada producto.</strong> El producto suma solo los países con detalle; en los demás queda dentro de «Otros productos» o del resto de países.</li>
+<li><strong>El valor por kilo no es un precio de mercado.</strong> Es valor dividido por peso y también cambia con la calidad y el destino.</li>
+<!-- auto:plata -->
+<li><strong>Mineral de plata va aparte.</strong> El 40,8&nbsp;% de su valor viene de registros con un valor por kilo más de 5 veces superior al habitual, o inferior a su quinta parte. Se muestra su cambio de valor, sin repartirlo entre precio y volumen.</li>
+<!-- /auto:plata -->
+<li><strong>2021 y 2022 son preliminares</strong>, y 2022 llega a septiembre.</li>
+<li><strong>No se explican causas.</strong> Los datos muestran cuánto cambió, no por qué.</li>
+</ul></section>
+<p class="capacidades"><strong>Capacidades:</strong> convertir una planilla en datos confiables · controlar su calidad · separar qué explica un resultado · mostrarlo para decidir</p>
+<section class="decisiones"><h2>Tres decisiones de diseño</h2><ol>
+<li><h3>La carga se detiene si algo no cuadra</h3><p>Si falla un control que detiene la carga, no se publican cifras.</p></li>
+<li><h3>No todo se puede separar</h3><p>Lo que no tiene un valor por kilo comparable se muestra aparte.</p></li>
+<li><h3>Un gráfico para cada medida</h3><p>El valor total y el valor por kilo tienen escalas distintas y se muestran por separado.</p></li>
+</ol></section>
+<section><h2>Tecnologías</h2><p>Python, SQL (DuckDB), HTML, CSS y JavaScript sin bibliotecas externas.</p></section>
+<section class="seccion-consulta" aria-labelledby="consulta-titulo">
+<h2 id="consulta-titulo">¿Necesitas algo parecido?</h2>
+<div class="consulta">
+<form class="consulta-form" novalidate hidden>
+<label for="consulta-texto">¿En qué puedo ayudarte?</label>
+<textarea id="consulta-texto" name="consulta" rows="3" maxlength="1000" required placeholder="Quiero saber qué clientes me dejan más ganancia" aria-describedby="consulta-texto-error"></textarea>
+<p class="consulta-error" id="consulta-texto-error" role="alert"></p>
+<label for="consulta-medio">¿Cómo te respondo?</label>
+<input id="consulta-medio" name="medio" type="text" maxlength="100" required autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="tu correo o tu celular" aria-describedby="consulta-medio-error">
+<p class="consulta-error" id="consulta-medio-error" role="alert"></p>
+<label for="consulta-nombre">Tu nombre (opcional)</label>
+<input id="consulta-nombre" name="nombre" type="text" maxlength="80" autocomplete="name">
+<div class="consulta-trampa" aria-hidden="true"><input name="referencia_interna" type="text" tabindex="-1" autocomplete="off"></div>
+<button type="submit" class="boton">Enviar consulta</button>
+<p class="consulta-nota">Uso tus datos solo para responderte.</p>
+<div class="consulta-estado" role="status"><p></p></div>
+<div class="consulta-acciones" hidden><a class="consulta-abrir" href="mailto:earmijo.prof@gmail.com?subject=Consulta%20desde%20tu%20portafolio">Abrir el correo con la consulta</a><button type="button" class="consulta-copiar">Copiar texto</button></div>
+<textarea class="consulta-texto-copia" rows="5" aria-label="Texto de tu consulta" readonly hidden></textarea>
+</form>
+<p class="consulta-correo">También puedes escribirme a <a href="mailto:earmijo.prof@gmail.com?subject=Consulta%20desde%20tu%20portafolio">earmijo.prof@gmail.com</a> <button type="button" class="consulta-copiar-correo" hidden>Copiar correo</button> <span class="consulta-aviso" role="status"></span></p>
+</div><!-- fin consulta -->
+</section>
+<a class="siguiente" href="../panel-gerencial/index.html">Siguiente: Tablero gerencial de ventas →</a>
+</main>
+<footer class="pie"><div class="ancho"><ul class="enlaces">
+<li><a href="https://www.linkedin.com/in/ericarmijo">LinkedIn</a></li>
+<li><a href="https://github.com/yoviajo">GitHub</a></li>
+<li><a href="mailto:earmijo.prof@gmail.com">Correo</a></li>
+</ul></div></footer>
+<script src="datos-tablero.js"></script>
+<script src="tablero-datos.js"></script>
+<script src="../../assets/contacto.js"></script>
+</body>
+</html>
