@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un archivo de prensa que responde · Eric Armijo</title>
+<meta name="description" content="Preguntas sobre noticias económicas de Bolivia respondidas con cifras y fechas, y cuánto se habló de cada tema, mes a mes.">
+<meta property="og:title" content="Un archivo de prensa que responde · Eric Armijo">
+<meta property="og:description" content="Preguntas sobre noticias económicas de Bolivia respondidas con cifras y fechas, y cuánto se habló de cada tema, mes a mes.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_BO">
+<link rel="canonical" href="https://yoviajo.github.io/proyectos/prensa/">
+<meta property="og:url" content="https://yoviajo.github.io/proyectos/prensa/">
+<meta property="og:image" content="https://yoviajo.github.io/assets/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eric Armijo: analítica y datos, automatización y desarrollo con IA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300463c'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23fff'%3EEA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="stylesheet" href="prensa.css">
+<link rel="stylesheet" href="../../assets/contacto.css">
+</head>
+<body class="producto">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><div class="ancho">
+<a class="marca" href="../../index.html">Eric Armijo</a>
+<nav aria-label="Principal"><a href="../../portafolio/index.html" aria-current="page">Portafolio</a><a href="../../sobre-mi/index.html">Sobre mí</a><a href="../../contacto/index.html">Contacto</a></nav>
+</div></header>
+<main id="contenido" class="ancho">
+<div class="intro"><h1>Un archivo de prensa que responde</h1><p>¿Qué pasó, cuándo y en qué notas consta?</p></div>
+<h2 class="subtitulo">Necesidad que atiende</h2>
+<p class="problema">Muchas respuestas ya están escritas en informes, contratos, actas o noticias que nadie alcanza a leer. Encontrarlas en segundos, con la fecha que las respalda, evita decidir de memoria.</p>
+<section class="demo" aria-label="Demostración">
+<p class="aviso">Datos reales: 1.193 ediciones de un diario boliviano, de agosto de 2023 a noviembre de 2026</p>
+<div class="consulta-archivo">
+<fieldset class="preguntas" id="elegir" hidden><legend>Elige una pregunta</legend>
+<label><input type="radio" name="pregunta" value="diesel" data-tema="combustibles" data-mes="2025-03" checked><span>¿Qué pasó con el combustible en marzo de 2025?</span></label>
+<label><input type="radio" name="pregunta" value="incendios" data-tema="incendios" data-mes="2024-09"><span>¿Cuánto se quemó en Santa Cruz en septiembre de 2024?</span></label>
+<label><input type="radio" name="pregunta" value="dolar" data-tema="dolares" data-mes="2026-07"><span>¿Cómo cambió el dólar oficial en julio de 2026?</span></label>
+<label><input type="radio" name="pregunta" value="bloqueos" data-tema="bloqueos" data-mes="2026-05"><span>¿Qué efectos tuvieron los bloqueos de mayo de 2026?</span></label>
+<label><input type="radio" name="pregunta" value="arandanos"><span>¿Cuántas hectáreas de arándanos se cultivan en Bolivia?</span></label>
+</fieldset>
+<div aria-live="polite">
+<article class="respuesta" id="r-diesel"><h3>¿Qué pasó con el combustible en marzo de 2025?</h3><p>Faltó diésel y gasolina en plena cosecha. Los productores del oriente advirtieron que podían perder la cosecha y el transporte pesado evaluó ir al paro. A fines de mes, el Gobierno y los sectores productivos acordaron mantener sin arancel la importación privada de diésel y gasolina.</p><p class="respaldo"><strong>Respaldo:</strong> notas del 11, 12, 13 y 25 de marzo de 2025.</p></article>
+<article class="respuesta" id="r-incendios"><h3>¿Cuánto se quemó en Santa Cruz en septiembre de 2024?</h3><p>Unos 7 millones de hectáreas hasta fines de mes, según el centro de emergencias del departamento, que lo consideró el mayor desastre ambiental de su historia. Tres semanas antes, la cifra era de 3.347.591 hectáreas.</p><p class="respaldo"><strong>Respaldo:</strong> notas del 8, 10 y 28 de septiembre de 2024.</p></article>
+<article class="respuesta" id="r-dolar"><h3>¿Cómo cambió el dólar oficial en julio de 2026?</h3><p>Pasó de Bs 9,73, cuando empezó el tipo de cambio flexible el 29 de junio, a Bs 11,54 el 28 de julio: Bs 1,81 más en un mes. El 11 de julio ya estaba en Bs 10,40.</p><p class="respaldo"><strong>Respaldo:</strong> notas del 28 de junio y del 1, 11, 12 y 28 de julio de 2026.</p></article>
+<article class="respuesta" id="r-bloqueos"><h3>¿Qué efectos tuvieron los bloqueos de mayo de 2026?</h3><p>La Paz y El Alto quedaron aisladas más de 20 días. Faltaron alimentos, medicamentos y oxígeno en los hospitales, y se intentó abrir un corredor humanitario por la carretera a Oruro. El diálogo empezó después de casi un mes de cortes.</p><p class="respaldo"><strong>Respaldo:</strong> notas del 21, 22, 23, 24, 28 y 30 de mayo de 2026.</p></article>
+<article class="respuesta" id="r-arandanos"><h3>¿Cuántas hectáreas de arándanos se cultivan en Bolivia?</h3><p>El archivo no lo dice. Solo una nota menciona los arándanos y trata de las exportaciones de otro país. Cuando no hay respaldo, la respuesta correcta es decirlo.</p><p class="respaldo"><strong>Respaldo:</strong> ninguna nota responde la pregunta.</p></article>
+</div>
+</div>
+
+<div class="grafico-prensa" id="frecuencia" hidden>
+<h3 class="grafico-titulo">¿Cuánto se habló de cada tema?</h3>
+<label class="control">Tema <select id="tema"></select></label>
+<p class="nota">Notas sobre el tema de cada 100 notas económicas del mes. La escala se ajusta a cada tema.</p>
+<div id="barras"></div>
+<div class="mes-control"><label for="mes">Mes</label><input type="range" id="mes" min="0" max="39" step="1"><output id="mes-valor" for="mes"></output></div>
+<p id="lectura" aria-live="polite"></p>
+<p class="nota">Haz clic en una barra o mueve el control para cambiar de mes.</p>
+<details><summary>Ver tabla de datos</summary>
+<div class="desplazable" tabindex="0"><table><caption id="tabla-titulo"></caption><thead><tr><th scope="col">Mes</th><th scope="col">Notas del tema</th><th scope="col">Notas económicas</th><th scope="col">De cada 100</th></tr></thead><tbody id="tabla-prensa"></tbody></table></div>
+</details>
+</div>
+
+<div class="pie-datos nota">
+<p>Las respuestas se prepararon antes y se cotejaron con las notas citadas; esta página no consulta el archivo en vivo. El gráfico mide cuánto escribió un solo diario sobre cada tema, no la importancia del hecho. La clasificación por tema es automática y puede equivocarse.</p>
+</div>
+</section>
+<section class="decisiones"><h2>Cómo se logró</h2><ol>
+<li><h3>De la página al texto</h3><p>Se leyeron las páginas y se separaron en 67.379 notas.</p></li>
+<li><h3>Solo lo que importa</h3><p>La inteligencia artificial apartó 27.867 notas económicas y las ordenó en 20 temas.</p></li>
+<li><h3>Siempre con respaldo</h3><p>Cada respuesta indica las fechas de sus notas. Si el archivo no lo dice, no se inventa.</p></li>
+</ol></section>
+<section><h2>Tecnologías</h2><p>Python, PostgreSQL, reconocimiento de texto e inteligencia artificial para preparar el archivo. La página usa HTML, CSS y JavaScript, sin bibliotecas externas.</p></section>
+<section class="seccion-consulta" aria-labelledby="consulta-titulo">
+<h2 id="consulta-titulo">¿Necesitas algo parecido?</h2>
+<div class="consulta">
+<form class="consulta-form" novalidate hidden>
+<label for="consulta-texto">¿En qué puedo ayudarte?</label>
+<textarea id="consulta-texto" name="consulta" rows="3" maxlength="1000" required placeholder="Quiero saber qué clientes me dejan más ganancia" aria-describedby="consulta-texto-error"></textarea>
+<p class="consulta-error" id="consulta-texto-error" role="alert"></p>
+<label for="consulta-medio">¿Cómo te respondo?</label>
+<input id="consulta-medio" name="medio" type="text" maxlength="100" required autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="tu correo o tu celular" aria-describedby="consulta-medio-error">
+<p class="consulta-error" id="consulta-medio-error" role="alert"></p>
+<label for="consulta-nombre">Tu nombre (opcional)</label>
+<input id="consulta-nombre" name="nombre" type="text" maxlength="80" autocomplete="name">
+<div class="consulta-trampa" aria-hidden="true"><input name="referencia_interna" type="text" tabindex="-1" autocomplete="off"></div>
+<button type="submit" class="boton">Enviar consulta</button>
+<p class="consulta-nota">Uso tus datos solo para responderte.</p>
+<div class="consulta-estado" role="status"><p></p></div>
+<div class="consulta-acciones" hidden><a class="consulta-abrir" href="mailto:earmijo.prof@gmail.com?subject=Consulta%20desde%20tu%20portafolio">Abrir el correo con la consulta</a><button type="button" class="consulta-copiar">Copiar texto</button></div>
+<textarea class="consulta-texto-copia" rows="5" aria-label="Texto de tu consulta" readonly hidden></textarea>
+</form>
+<p class="consulta-correo">También puedes escribirme a <a href="mailto:earmijo.prof@gmail.com?subject=Consulta%20desde%20tu%20portafolio">earmijo.prof@gmail.com</a> <button type="button" class="consulta-copiar-correo" hidden>Copiar correo</button> <span class="consulta-aviso" role="status"></span></p>
+</div><!-- fin consulta -->
+</section>
+<a class="siguiente" href="../mapa-oportunidades/index.html">Siguiente: Mapa de oportunidades →</a>
+</main>
+<footer class="pie"><div class="ancho"><ul class="enlaces">
+<li><a href="https://www.linkedin.com/in/ericarmijo">LinkedIn</a></li>
+<li><a href="https://github.com/yoviajo">GitHub</a></li>
+<li><a href="mailto:earmijo.prof@gmail.com">Correo</a></li>
+</ul></div></footer>
+<script src="datos-prensa.js"></script>
+<script src="prensa.js"></script>
+<script src="../../assets/filtros.js"></script>
+<script src="../../assets/contacto.js"></script>
+</body>
+</html>
