@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dónde se concentran los letreros · Eric Armijo</title>
+<meta name="description" content="Mapa de las zonas con más letreros en el centro de Santa Cruz de la Sierra, a partir de fotos de calle, y una prueba de cuánto acierta la inteligencia artificial al leerlos.">
+<meta property="og:title" content="Dónde se concentran los letreros · Eric Armijo">
+<meta property="og:description" content="Mapa de las zonas con más letreros en el centro de Santa Cruz de la Sierra, a partir de fotos de calle, y una prueba de cuánto acierta la inteligencia artificial al leerlos.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_BO">
+<link rel="canonical" href="https://yoviajo.github.io/proyectos/letreros/">
+<meta property="og:url" content="https://yoviajo.github.io/proyectos/letreros/">
+<meta property="og:image" content="https://yoviajo.github.io/assets/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eric Armijo: analítica y datos, automatización y desarrollo con IA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300463c'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23fff'%3EEA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="stylesheet" href="letreros.css">
+<link rel="stylesheet" href="../../assets/contacto.css">
+</head>
+<body class="producto">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><div class="ancho">
+<a class="marca" href="../../index.html">Eric Armijo</a>
+<nav aria-label="Principal"><a href="../../portafolio/index.html" aria-current="page">Portafolio</a><a href="../../sobre-mi/index.html">Sobre mí</a><a href="../../contacto/index.html">Contacto</a></nav>
+</div></header>
+<main id="contenido" class="ancho">
+<div class="intro"><h1>Dónde se concentran los letreros</h1><p>¿Por qué zonas conviene empezar a visitar?</p></div>
+<h2 class="subtitulo">Necesidad que atiende</h2>
+<p class="problema">Quien reparte una ruta de ventas necesita saber dónde hay más comercios, y muchas veces no existe un padrón al día. Los letreros que se ven en fotos de la calle dan una primera pista.</p>
+<section class="demo" aria-label="Demostración">
+<p class="aviso">Datos reales: 17.239 letreros detectados en fotos de 2023 a 2026 del centro de Santa Cruz de la Sierra</p>
+<div id="vivo-letreros" hidden>
+<div class="mapa-letreros">
+<div>
+<div id="plano"></div>
+<p class="nota leyenda-letreros"><i class="elegida"></i><span>Zonas por visitar</span><i class="otra"></i><span>Otras zonas con letreros</span><i class="calle"></i><span>Calles fotografiadas</span></p>
+<p class="nota">Cada cuadro mide unos 150 m por lado. Haz clic en uno para ver su detalle.</p>
+</div>
+<div>
+<p class="conclusion" id="titular" aria-live="polite" style="margin-top:0"></p>
+<div class="barra-parte" aria-hidden="true"><i id="parte"></i></div>
+<div class="zonas-control"><label for="zonas">Zonas por visitar: <span id="zonas-valor"></span></label>
+<input type="range" id="zonas" min="10" max="100" step="10" value="50"></div>
+<div class="ficha" id="ficha-letreros" aria-live="polite" style="margin-top:20px"></div>
+</div>
+</div>
+<details><summary>Ver tabla de datos</summary>
+<div class="desplazable" tabindex="0"><table><caption>Las 100 zonas con más letreros</caption><thead><tr><th scope="col">Puesto</th><th scope="col">Letreros</th><th scope="col">Fotos</th><th scope="col">Parte acumulada</th></tr></thead><tbody id="tabla-letreros"></tbody></table></div>
+</details>
+</div>
+<div class="prueba-letreros">
+<h3 class="grafico-titulo">Antes de automatizar, medí</h3>
+<p>¿Se puede saber con inteligencia artificial qué vende cada negocio? Revisé a mano 100 letreros, uno por zona, y comparé mis respuestas con las de dos modelos gratuitos. 74 eran de un negocio.</p>
+<div class="desplazable" tabindex="0"><table><caption>Resultado de la prueba con 100 letreros</caption><thead><tr><th scope="col">Qué se midió</th><th scope="col">Modelo A</th><th scope="col">Modelo B</th></tr></thead><tbody>
+<tr><th scope="row">Negocios que reconoció</th><td>39 de 74</td><td>62 de 74</td></tr>
+<tr><th scope="row">Aciertos al decir «es un negocio»</th><td>39 de 44</td><td>62 de 74</td></tr>
+<tr><th scope="row">Rubro correcto</th><td>20 de 39</td><td>28 de 62</td></tr>
+</tbody></table></div>
+<p>El rubro falló cerca de la mitad de las veces. Por eso el mapa solo cuenta letreros y no dice qué vende cada uno.</p>
+</div>
+<div class="pie-datos nota">
+<p>Un letrero no siempre es un negocio, y un negocio puede tener varios. Solo se cuentan calles fotografiadas: donde hay más fotos también se detectan más letreros. No es un padrón de comercios.</p>
+<p>Fuente: Mapillary, fotos de sus colaboradores (CC BY-SA). Se publican solo totales por zona, sin fotos ni nombres. Modelo A: Qwen2.5-VL 7B. Modelo B: Qwen3-VL 8B. En 3 de los 100 letreros no se distinguía si eran de un negocio.</p>
+</div>
+</section>
+<section class="decisiones"><h2>Cómo se logró</h2><ol>
+<li><h3>Usar lo que ya existe</h3><p>Se aprovecharon fotos de calle abiertas, sin salir a relevar.</p></li>
+<li><h3>Mostrar lo que no se sabe</h3><p>Las líneas grises indican por dónde pasó una cámara. Sin fotos, no hay conclusión.</p></li>
+<li><h3>Medir antes de invertir</h3><p>Una prueba pequeña evitó construir un mapa por rubro que se equivocaría cerca de la mitad de las veces.</p></li>
+</ol></section>
+<section><h2>Tecnologías</h2><p>Python y modelos de visión que corren en el propio equipo. La página usa HTML, CSS y JavaScript, sin bibliotecas externas.</p></section>
+<section class="seccion-consulta" aria-labelledby="consulta-titulo">
+<h2 id="consulta-titulo">¿Necesitas algo parecido?</h2>
+<div class="consulta">
+<form class="consulta-form" novalidate hidden>
+<label for="consulta-texto">¿En qué puedo ayudarte?</label>
+<textarea id="consulta-texto" name="consulta" rows="3" maxlength="1000" required placeholder="Quiero saber qué clientes me dejan más ganancia" aria-describedby="consulta-texto-error"></textarea>
+<p class="consulta-error" id="consulta-texto-error" role="alert"></p>
+<label for="consulta-medio">¿Cómo te respondo?</label>
+<input id="consulta-medio" name="medio" type="text" maxlength="100" required autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="tu correo o tu celular" aria-describedby="consulta-medio-error">
+<p class="consulta-error" id="consulta-medio-error" role="alert"></p>
+<label for="consulta-nombre">Tu nombre (opcional)</label>
+<input id="consulta-nombre" name="nombre" type="text" maxlength="80" autocomplete="name">
+<div class="consulta-trampa" aria-hidden="true"><input name="referencia_interna" type="text" tabindex="-1" autocomplete="off"></div>
+<button type="submit" class="boton">Enviar consulta</button>
+<p class="consulta-nota">Uso tus datos solo para responderte.</p>
+<div class="consulta-estado" role="status"><p></p></div>
+<div class="consulta-acciones" hidden><a class="consulta-abrir" href="mailto:earmijo.prof@gmail.com?subject=Consulta%20desde%20tu%20portafolio">Abrir el correo con la consulta</a><button type="button" class="consulta-copiar">Copiar texto</button></div>
+<textarea class="consulta-texto-copia" rows="5" aria-label="Texto de tu consulta" readonly hidden></textarea>
+</form>
+<p class="consulta-correo">También puedes escribirme a <a href="mailto:earmijo.prof@gmail.com?subject=Consulta%20desde%20tu%20portafolio">earmijo.prof@gmail.com</a> <button type="button" class="consulta-copiar-correo" hidden>Copiar correo</button> <span class="consulta-aviso" role="status"></span></p>
+</div><!-- fin consulta -->
+</section>
+<a class="siguiente" href="../relieve/index.html">Siguiente: Relieve de ventas →</a>
+</main>
+<footer class="pie"><div class="ancho"><ul class="enlaces">
+<li><a href="https://www.linkedin.com/in/ericarmijo">LinkedIn</a></li>
+<li><a href="https://github.com/yoviajo">GitHub</a></li>
+<li><a href="mailto:earmijo.prof@gmail.com">Correo</a></li>
+</ul></div></footer>
+<script src="datos-letreros.js"></script>
+<script src="letreros.js"></script>
+<script src="../../assets/filtros.js"></script>
+<script src="../../assets/contacto.js"></script>
+</body>
+</html>
