@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pregúntale a tus datos · Eric Armijo</title>
+<meta name="description" content="Un asistente con inteligencia artificial responde en español ocho preguntas sobre las exportaciones de Bolivia y muestra cómo calculó cada cifra.">
+<meta property="og:title" content="Pregúntale a tus datos · Eric Armijo">
+<meta property="og:description" content="Un asistente con inteligencia artificial responde en español ocho preguntas sobre las exportaciones de Bolivia y muestra cómo calculó cada cifra.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_BO">
+<link rel="canonical" href="https://yoviajo.github.io/proyectos/asistente/">
+<meta property="og:url" content="https://yoviajo.github.io/proyectos/asistente/">
+<meta property="og:image" content="https://yoviajo.github.io/assets/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eric Armijo: analítica y datos, automatización y desarrollo con IA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300463c'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23fff'%3EEA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="stylesheet" href="asistente.css">
+<link rel="stylesheet" href="../../assets/contacto.css">
+</head>
+<body class="producto">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><div class="ancho">
+<a class="marca" href="../../index.html">Eric Armijo</a>
+<nav aria-label="Principal"><a href="../../portafolio/index.html" aria-current="page">Portafolio</a><a href="../../sobre-mi/index.html">Sobre mí</a><a href="../../contacto/index.html">Contacto</a></nav>
+</div></header>
+<main id="contenido" class="ancho">
+<div class="intro"><h1>Pregúntale a tus datos</h1><p>Preguntas en español, con la cifra y el cálculo a la vista.</p></div>
+<h2 class="subtitulo">Necesidad que atiende</h2>
+<p class="problema">Muchas respuestas ya están en la base de datos, pero solo las obtiene quien sabe consultarla. Un asistente permite preguntar en español y revisar cómo se calculó cada cifra.</p>
+<section class="demo" aria-label="Demostración">
+<p class="aviso">Datos reales: exportaciones de Bolivia de enero de 2017 a septiembre de 2022 (INE)</p>
+<div class="consulta-datos">
+<!-- respuestas -->
+<fieldset class="preguntas" id="elegir" hidden><legend>Elige una pregunta</legend>
+<label><input type="radio" name="pregunta" value="total" checked><span>¿Cuánto exportó Bolivia en 2021?</span></label>
+<label><input type="radio" name="pregunta" value="productos"><span>¿Cuáles fueron los cinco productos más vendidos en 2021?</span></label>
+<label><input type="radio" name="pregunta" value="pais"><span>¿Qué país compró más en 2021?</span></label>
+<label><input type="radio" name="pregunta" value="mes"><span>¿Cuál fue el mejor mes de todo el período?</span></label>
+<label><input type="radio" name="pregunta" value="gas"><span>¿Cuánto cambió la venta de gas natural entre 2017 y 2021?</span></label>
+<label><input type="radio" name="pregunta" value="oro"><span>¿Qué parte de las ventas de 2021 fue oro?</span></label>
+<label><input type="radio" name="pregunta" value="comparar"><span>¿Se vendió más en 2022 que en 2021?</span></label>
+<label><input type="radio" name="pregunta" value="ganancia"><span>¿Cuánta ganancia dejó el oro en 2021?</span></label>
+</fieldset>
+<div aria-live="polite">
+<article class="respuesta" id="r-total"><h3>¿Cuánto exportó Bolivia en 2021?</h3><p class="dicho">Bolivia exportó 10.985,6 millones de dólares en 2021.</p><p class="respaldo"><strong>Comprobación:</strong> Coincide con un cálculo hecho aparte.</p><details><summary>Ver cómo lo calculó</summary><pre tabindex="0" aria-label="Consulta a la base de datos">SELECT SUM(valor_usd)/1000000.0 AS total_musd FROM exportaciones WHERE anio = 2021;</pre></details></article>
+<article class="respuesta" id="r-productos"><h3>¿Cuáles fueron los cinco productos más vendidos en 2021?</h3><p class="dicho">Los cinco productos más vendidos en 2021 fueron: Oro Metálico (2.408,5 millones de dólares), Gas Natural (2.249,1), Mineral de Zinc (1.356,0), Productos Derivados de Soya (1.277,6) y Mineral de Plata (844,6).</p><ul class="barras-respuesta"><li><span>Oro Metálico</span> <i style="width:100.0%"></i> <b>2.408,5</b></li><li><span>Gas Natural</span> <i style="width:93.4%"></i> <b>2.249,1</b></li><li><span>Mineral de Zinc</span> <i style="width:56.3%"></i> <b>1.356,0</b></li><li><span>Productos Derivados de Soya</span> <i style="width:53.0%"></i> <b>1.277,6</b></li><li><span>Mineral de Plata</span> <i style="width:35.1%"></i> <b>844,6</b></li></ul><p class="nota">Millones de dólares</p><p class="nota">Cuenta solo los países donde el INE detalla el producto; el total nacional de cada uno puede ser mayor.</p><p class="respaldo"><strong>Comprobación:</strong> Coincide con un cálculo hecho aparte.</p><details><summary>Ver cómo lo calculó</summary><pre tabindex="0" aria-label="Consulta a la base de datos">SELECT producto, SUM(valor_usd)/1000000.0 AS musd FROM exportaciones WHERE anio = 2021 AND tipo_producto = &#x27;producto&#x27; GROUP BY producto ORDER BY musd DESC LIMIT 5;</pre></details></article>
+<article class="respuesta" id="r-pais"><h3>¿Qué país compró más en 2021?</h3><p class="dicho">El país que más compró en 2021 fue India, con 1.849,9 millones de dólares.</p><p class="respaldo"><strong>Comprobación:</strong> Coincide con un cálculo hecho aparte.</p><details><summary>Ver cómo lo calculó</summary><pre tabindex="0" aria-label="Consulta a la base de datos">SELECT pais, SUM(valor_usd)/1000000.0 AS musd FROM exportaciones WHERE anio = 2021 AND es_resto_paises = FALSE GROUP BY pais ORDER BY musd DESC LIMIT 1;</pre></details></article>
+<article class="respuesta" id="r-mes"><h3>¿Cuál fue el mejor mes de todo el período?</h3><p class="dicho">El mejor mes de todo el período fue mayo de 2022, con 1.335,3 millones de dólares en ventas.</p><p class="respaldo"><strong>Comprobación:</strong> Coincide con un cálculo hecho aparte.</p><details><summary>Ver cómo lo calculó</summary><pre tabindex="0" aria-label="Consulta a la base de datos">SELECT anio, mes, SUM(valor_usd)/1000000.0 AS musd FROM exportaciones GROUP BY anio, mes ORDER BY musd DESC LIMIT 1;</pre></details></article>
+<article class="respuesta" id="r-gas"><h3>¿Cuánto cambió la venta de gas natural entre 2017 y 2021?</h3><p class="dicho">La venta de gas natural bajó de 2.581,3 millones de dólares en 2017 a 2.249,1 millones en 2021, un cambio de -332,3 millones de dólares (-12,9 %).</p><p class="nota">Cuenta solo los países donde el INE detalla el producto.</p><p class="respaldo"><strong>Comprobación:</strong> Coincide con un cálculo hecho aparte.</p><details><summary>Ver cómo lo calculó</summary><pre tabindex="0" aria-label="Consulta a la base de datos">SELECT SUM(CASE WHEN anio = 2017 THEN valor_usd END)/1000000.0 AS musd_2017, SUM(CASE WHEN anio = 2021 THEN valor_usd END)/1000000.0 AS musd_2021, (SUM(CASE WHEN anio = 2021 THEN valor_usd END) - SUM(CASE WHEN anio = 2017 THEN valor_usd END))/1000000.0 AS cambio_musd, (SUM(CASE WHEN anio = 2021 THEN valor_usd END) - SUM(CASE WHEN anio = 2017 THEN valor_usd END)) / SUM(CASE WHEN anio = 2017 THEN valor_usd END) * 100 AS cambio_pct FROM exportaciones WHERE producto = &#x27;Gas Natural&#x27; AND anio IN (2017, 2021);</pre></details></article>
+<article class="respuesta" id="r-oro"><h3>¿Qué parte de las ventas de 2021 fue oro?</h3><p class="dicho">El oro (Oro Metálico y Joyería de Oro) representó el 23,6 % de las ventas de 2021.</p><p class="nota">El asistente contó también la joyería de oro. El cálculo de control tomó solo el oro metálico: 21,9 %. La pregunta admitía las dos lecturas.</p><p class="respaldo"><strong>Comprobación:</strong> Difiere del cálculo de control.</p><details><summary>Ver cómo lo calculó</summary><pre tabindex="0" aria-label="Consulta a la base de datos">SELECT SUM(CASE WHEN producto IN (&#x27;Oro Metálico&#x27;, &#x27;Joyería de Oro&#x27;) THEN valor_usd ELSE 0 END) / SUM(valor_usd) * 100 AS pct_oro_2021 FROM exportaciones WHERE anio = 2021;</pre></details></article>
+<article class="respuesta" id="r-comparar"><h3>¿Se vendió más en 2022 que en 2021?</h3><p class="dicho">Sí, en el periodo de enero a septiembre se vendió más en 2022 que en 2021: 10.581,6 frente a 7.946,2 millones de dólares, una diferencia de 2.635,3 millones de dólares.</p><p class="nota">Se comparan dólares, no cantidades. 2022 solo tiene datos hasta septiembre.</p><p class="respaldo"><strong>Comprobación:</strong> Coincide con un cálculo hecho aparte.</p><details><summary>Ver cómo lo calculó</summary><pre tabindex="0" aria-label="Consulta a la base de datos">SELECT SUM(CASE WHEN anio = 2022 THEN valor_usd END)/1000000.0 AS musd_2022_ene_sep, SUM(CASE WHEN anio = 2021 THEN valor_usd END)/1000000.0 AS musd_2021_ene_sep, (SUM(CASE WHEN anio = 2022 THEN valor_usd END) - SUM(CASE WHEN anio = 2021 THEN valor_usd END))/1000000.0 AS diferencia_musd FROM exportaciones WHERE anio IN (2021, 2022) AND mes BETWEEN 1 AND 9;</pre></details></article>
+<article class="respuesta" id="r-ganancia"><h3>¿Cuánta ganancia dejó el oro en 2021?</h3><p class="dicho">No se puede responder con estos datos: solo hay ventas en dólares y peso en toneladas, y faltan costos, márgenes o utilidades del oro para calcular la ganancia de 2021.</p><p class="respaldo"><strong>Comprobación:</strong> Es lo correcto: los datos no incluyen costos.</p></article>
+</div>
+<!-- fin respuestas -->
+</div>
+<div class="pie-datos nota">
+<p>Las ocho preguntas y sus respuestas esperadas se fijaron antes de probar el asistente. Siete coincidieron; la del oro difiere y se explica. Ocho preguntas no miden el acierto general.</p>
+<p>Las respuestas se grabaron el 27 de diciembre de 2026 y se muestran sin retoques; esta página no consulta un modelo en vivo. Las cifras de 2021 y 2022 son preliminares y no incluyen reexportaciones.</p>
+</div>
+</section>
+<section class="decisiones"><h2>Cómo se logró</h2><ol>
+<li><h3>De la pregunta a la consulta</h3><p>La inteligencia artificial convierte la pregunta en una consulta a la base, con reglas escritas de antemano.</p></li>
+<li><h3>Las cifras salen de la base</h3><p>El asistente no calcula de memoria: solo redacta el resultado.</p></li>
+<li><h3>Si falta el dato, lo dice</h3><p>Tiene la indicación de no aproximar. Por eso, ante la pregunta de la ganancia, respondió que faltan los costos.</p></li>
+</ol></section>
+<section><h2>Tecnologías</h2><p>Claude, SQL, DuckDB y Python. La página usa HTML, CSS y JavaScript, sin bibliotecas externas.</p></section>
+<section class="seccion-consulta" aria-labelledby="consulta-titulo">
+<h2 id="consulta-titulo">¿Necesitas algo parecido?</h2>
+<div class="consulta">
+<form class="consulta-form" novalidate hidden>
+<label for="consulta-texto">¿En qué puedo ayudarte?</label>
+<textarea id="consulta-texto" name="consulta" rows="3" maxlength="1000" required placeholder="Quiero saber qué clientes me dejan más ganancia" aria-describedby="consulta-texto-error"></textarea>
+<p class="consulta-error" id="consulta-texto-error" role="alert"></p>
+<label for="consulta-medio">¿Cómo te respondo?</label>
+<input id="consulta-medio" name="medio" type="text" maxlength="100" required autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="tu correo o tu celular" aria-describedby="consulta-medio-error">
+<p class="consulta-error" id="consulta-medio-error" role="alert"></p>
+<label for="consulta-nombre">Tu nombre (opcional)</label>
+<input id="consulta-nombre" name="nombre" type="text" maxlength="80" autocomplete="name">
+<div class="consulta-trampa" aria-hidden="true"><input name="referencia_interna" type="text" tabindex="-1" autocomplete="off"></div>
+<button type="submit" class="boton">Enviar consulta</button>
+<p class="consulta-nota">Uso tus datos solo para responderte.</p>
+<div class="consulta-estado" role="status"><p></p></div>
+<div class="consulta-acciones" hidden><a class="consulta-abrir" href="mailto:earmijo.prof@gmail.com?subject=Consulta%20desde%20tu%20portafolio">Abrir el correo con la consulta</a><button type="button" class="consulta-copiar">Copiar texto</button></div>
+<textarea class="consulta-texto-copia" rows="5" aria-label="Texto de tu consulta" readonly hidden></textarea>
+</form>
+<p class="consulta-correo">También puedes escribirme a <a href="mailto:earmijo.prof@gmail.com?subject=Consulta%20desde%20tu%20portafolio">earmijo.prof@gmail.com</a> <button type="button" class="consulta-copiar-correo" hidden>Copiar correo</button> <span class="consulta-aviso" role="status"></span></p>
+</div><!-- fin consulta -->
+</section>
+<a class="siguiente" href="../exportaciones/index.html">Siguiente: Qué exporta Bolivia →</a>
+</main>
+<footer class="pie"><div class="ancho"><ul class="enlaces">
+<li><a href="https://www.linkedin.com/in/ericarmijo">LinkedIn</a></li>
+<li><a href="https://github.com/yoviajo">GitHub</a></li>
+<li><a href="mailto:earmijo.prof@gmail.com">Correo</a></li>
+</ul></div></footer>
+<script src="asistente.js"></script>
+<script src="../../assets/filtros.js"></script>
+<script src="../../assets/contacto.js"></script>
+</body>
+</html>

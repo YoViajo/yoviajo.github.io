@@ -9,4 +9,4 @@ Copiar el contenido de esta carpeta a la raíz del repositorio `yoviajo.github.i
 Reemplazar `assets/eric-armijo.jpg` por otra imagen cuadrada de unos 800 px, sin metadatos y con el mismo nombre.
 
 ## Datos
-Las demostraciones comerciales usan datos ficticios generados por `assets/datos.js`; el tablero y las exportaciones usan datos del INE, y el archivo de prensa y los inmuebles, totales propios.
+Las demostraciones comerciales usan datos ficticios generados por `assets/datos.js`; el tablero, el asistente y las exportaciones usan datos del INE, y el archivo de prensa y los inmuebles, totales propios.
