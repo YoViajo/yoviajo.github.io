@@ -1,7 +1,7 @@
 /* Formulario de consulta. Con RECEPTOR vacío, la consulta se prepara como correo en el equipo de quien escribe. */
 (function () {
   "use strict";
-  var RECEPTOR = "";
+  var RECEPTOR = "https://script.google.com/macros/s/AKfycbw8uWd6veMo0k2OBRYTvYMkNS4nzVtQMJhs8IN07Pn7KgukDZ8bcnd_pxRCf1vO7j6anQ/exec";
   var CORREO = "earmijo.prof@gmail.com";
   var ASUNTO = "Consulta desde tu portafolio";
   var MINIMO = 3000, ESPERA = 15000;
